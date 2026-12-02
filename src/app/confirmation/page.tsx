@@ -1,5 +1,5 @@
 "use client";
-import Loader from "@/components/LoadingAnimation/page";
+import Loader from "@/components/loading-animation/page";
 import { useAuthContext } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 
@@ -120,9 +120,6 @@ export default function Confirmation() {
           setLoadingState(false);
           return;
         }
-        const teamNumber =
-          (await getCountFromServer(query(collection(db, "teams")))).data()
-            .count + 1;
         //SET ISTEAMLEAD =1 and update details of user
         const updatableData = {
           tshirtSize: tshirt_size,
@@ -136,7 +133,6 @@ export default function Confirmation() {
         //CREATE TEAM TABLE
         await setDoc(doc(db, "teams", teamName), {
           teamName: teamName,
-          teamNumber: teamNumber,
           participants: team.map((e) => e.userId),
         });
         //UPDATE IS IN TEAM FOR OTHERS

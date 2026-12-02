@@ -40,3 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .firebase
+# Exported data (contains personal information)
+/exports/

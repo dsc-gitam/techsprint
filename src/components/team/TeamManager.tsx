@@ -3,26 +3,7 @@
 import { useState, useEffect } from 'react';
 import { db } from '@/lib/firebase';
 import { doc, getDoc, setDoc, updateDoc, arrayUnion, collection, addDoc, query, where, getDocs } from 'firebase/firestore';
-
-interface TeamManagerProps {
-    userUid: string;
-    teamId?: string;
-    onTeamUpdate: (newTeamId: string) => void;
-}
-
-interface TeamMember {
-    uid: string;
-    displayName: string;
-    photoURL: string;
-}
-
-interface Team {
-    id: string;
-    name: string;
-    leaderId: string;
-    members: string[]; // UIDs
-    code: string; // Join code
-}
+import type { Team, TeamManagerProps, TeamMember } from '@/interfaces/team';
 
 export default function TeamManager({ userUid, teamId, onTeamUpdate }: TeamManagerProps) {
     const [team, setTeam] = useState<Team | null>(null);

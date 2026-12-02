@@ -15,20 +15,7 @@ import {
 } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import { Gavel, PersonAdd, Close, CheckCircle } from "@mui/icons-material";
-
-interface Judge {
-  uid: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  assignedTeams: string[];
-}
-
-interface Team {
-  teamCode: string;
-  teamName: string;
-  assignedJudges: string[];
-}
+import type { Judge, JudgeTeam as Team } from "@/interfaces/admin";
 
 export default function JudgeAssignments() {
   const user = useAuthContext();

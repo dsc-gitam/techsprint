@@ -1,6 +1,6 @@
 "use client";
 import { auth, db } from "@/lib/firebase";
-import Loader from "@/components/LoadingAnimation/page";
+import Loader from "@/components/loading-animation/page";
 import { doc, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
 
@@ -58,7 +58,7 @@ export default function Page() {
       )}
       {status === "failed" && (
         <>
-          <img src="payment-error.png" className="p-6"/>
+          <img src="payment-error.png" className="p-6" />
           <h1 className="text-3xl font-bold">
             Payment Failed
           </h1>

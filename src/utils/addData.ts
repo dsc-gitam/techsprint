@@ -1,5 +1,5 @@
 import { db } from "@/lib/firebase";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, setDoc, WriteBatch } from "firebase/firestore";
 
 /**
  * Adds or updates data in a Firestore collection
@@ -8,7 +8,7 @@ import { doc, setDoc } from "firebase/firestore";
  * @param data - The data to store
  * @returns Promise<boolean> - Returns true if successful, false otherwise
  */
-export default async function addData(
+async function addData(
   collectionName: string,
   id: string,
   data: any
@@ -24,4 +24,28 @@ export default async function addData(
   }
 
   return { result, error };
+}
+
+function batchAddData(
+  collectionName: string,
+  id: string,
+  batch: WriteBatch,
+  data: any
+): { result: any; error: any } {
+  let result = null;
+  let error = null;
+
+  try {
+    result = batch.set(doc(db, collectionName, id), data, { merge: true });
+  } catch (e) {
+    error = e;
+    console.error("Error adding document: ", e);
+  }
+
+  return { result, error };
+}
+
+export {
+  addData,
+  batchAddData
 }

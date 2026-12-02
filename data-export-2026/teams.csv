@@ -1,0 +1,93 @@
+﻿id,allotedClassrooms,milestone_two_score,problemStatement,solution,teamName,techStack
+TEAM1,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[2,3,2,4,3,0]}",,,ZeroCode,
+TEAM10,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[2,3,2,2,4,0]}",,,TeamStrangers,
+TEAM11,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[2,3,2,3,5,0]}",,,Innov,
+TEAM12,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[3,2,2,3,4,0]}",,,Mouryas,
+TEAM13,106,,,,Team Z,
+TEAM14,106,,,,Team geeks,
+TEAM15,106,,,,Team Algnite,
+TEAM16,106,,,,Syntax squad,
+TEAM17,106,,"Students increasingly depend on YouTube for learning, but long, unstructured videos make revision slow and inefficient, forcing learners to manually pause, rewind, and take notes while missing key concepts. General-purpose AI tools like ChatGPT or NotebookLM can summarize content, but they require manual prompting, lack direct video context, and are not built around a focused student learning workflow. This results in wasted time, poor retention, and limited self-assessment. The goal of this project is to build a dedicated website that takes a YouTube video link and automatically generates structured notes, clear summaries, and relevant quiz questions in one place, helping students understand, revise, and evaluate their learning faster and more effectively.",,SparkShift,
+TEAM18,106,,,,Return sleep,
+TEAM19,106,,,,Rayaan,
+TEAM2,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[3,3,4,4,4,0]}",,,Zero build,
+TEAM20,106,,,,PhishBusters,
+TEAM21,106,,,,Nuber,
+TEAM22,106,,,,Nexus,
+TEAM23,107,,,,Net PULSE,
+TEAM24,107,,,,INNOVIX,
+TEAM25,107,,,,InnoMinds,
+TEAM26,107,,,,Heartpirates,
+TEAM27,107,,,,Google Data Flow,
+TEAM28,107,,,,Delight coders,
+TEAM29,107,,,,CYBER NEXUS,
+TEAM3,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[2,2,3,2,3,0]}",,,Xcode,
+TEAM30,107,,,,coin crew,
+TEAM31,107,,,,CampusIQ,
+TEAM32,107,,,,Binary Brains,
+TEAM33,107,,"Many college students believe they are not capable enough to participate in competitions, hackathons, internships, or advanced learning opportunities.
+In reality, the problem is not lack of talent, but lack of proper guidance and awareness.
+
+Students struggle with:
+
+Not knowing which opportunities match their skills
+
+No central platform for competitions, events, and learning paths
+
+Generic advice that doesn’t adapt to individual needs
+
+Lack of confidence due to poor mentoring and direction
+
+As a result, capable students miss opportunities that could shape their careers.","We built an AI-powered student mentor and guidance platform that helps students discover the right opportunities and get personalized guidance.
+
+Key features:
+
+Secure login and authentication using SQL database
+
+Students interact with an AI mentor powered by Google Gemini API
+
+The AI provides:
+
+Personalized answers based on student queries
+
+Guidance on competitions, learning paths, and career growth
+
+Motivation and clarity instead of generic responses
+
+The system feels like a personal mentor, not a static chatbot
+
+The goal is to ensure that no student feels less capable just because they lacked guidance.",Airdevs,"Frontend: HTML, CSS, JavaScript  Backend / Logic: JavaScript (Server-side logic)  Database: SQL  Used for user registration  Login authentication  Secure credential management  AI Integration: Google Gemini API  Used for generating intelligent, contextual AI responses  Enables dynamic and personalized guidance  Authentication: SQL-based login system  Validates users before accessing AI features"
+TEAM34,107,,,,404 team name not found,
+TEAM35,107,,,,Innogenix,
+TEAM36,111,,,,We Tried,
+TEAM37,111,,,,Team Beast,
+TEAM38,111,,,,TeamSpirit,
+TEAM39,111,,,,sudarshana,
+TEAM4,105,,,,Vibe coders,
+TEAM40,111,,,,void,
+TEAM41,111,,,,Team MInus,
+TEAM42,111,,,,Tech titans,
+TEAM43,111,,,,Team spirit,
+TEAM44,111,,,,Team Manashanthi,
+TEAM45,112,,,,CIPHER,
+TEAM46,112,,,,Code Crackers,
+TEAM47,112,,,,Dragon warriors,
+TEAM48,112,,,,Tech Titans,
+TEAM49,112,,,,MR4A's,
+TEAM5,105,,,,Unlock Minds,
+TEAM50,112,,,,Vibe Ignitors,
+TEAM51,112,,,,Freaks,
+TEAM52,112,,,,Naddies,
+TEAM53,113,,,,CognitoSense,
+TEAM54,113,,,,AURA,
+TEAM55,113,,,,Team vibe004,
+TEAM56,113,,,,TECHNOMADS,
+TEAM57,113,,,,The competetors,
+TEAM58,113,,,,Team Retro,
+TEAM59,113,,,,SPIRIT,
+TEAM6,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[3,2,3,4,5,0]}",,,Trend breakers,
+TEAM60,113,,,,Tech chasing,
+TEAM61,113,,,,Error,
+TEAM7,105,,,,Teen Titans,
+TEAM8,105,"{""ZSOx9wbXtBdLvlrARFGM5mkQB3S2"":[3,2,4,4,4,0]}",,,TechNova,
+TEAM9,105,,,,Tecos,

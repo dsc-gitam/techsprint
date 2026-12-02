@@ -7,16 +7,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ContentCopy, PeopleOutline } from "@mui/icons-material";
 import { useRouter } from "next/navigation";
-
-interface TeamMember {
-  label: string;
-  lastName: string;
-  userId: string;
-  image: string;
-  profession: string;
-  email: string;
-  gender: string;
-}
+import type { ProfileTeamMember as TeamMember } from "@/interfaces/profile";
+import TeamManager from "@/components/team/TeamManager";
 
 export default function Profile() {
   const user = useAuthContext();
@@ -35,57 +27,149 @@ export default function Profile() {
   const [hasProblemStatement, setHasProblemStatement] = useState(false);
   const [joinTeamCode, setJoinTeamCode] = useState("");
   const [joining, setJoining] = useState(false);
+  const [isEditingTeamName, setIsEditingTeamName] = useState(false);
+  const [teamNameInput, setTeamNameInput] = useState("");
+  const [updatingTeamName, setUpdatingTeamName] = useState(false);
+  const [removingUid, setRemovingUid] = useState<string | null>(null);
 
   // Check if editing is allowed (until Jan 31st 2027, 11:59PM)
   const isEditingAllowed = new Date() < new Date('2027-01-31T11:59:00+05:30');
 
-  useEffect(() => {
+  const loadProfileData = async () => {
     if (user == null || user === undefined) {
       return;
     }
-    getDoc(doc(db, "registrations", user.uid)).then(async (document) => {
-      const response = document.data();
-      setUserData(response);
+    const document = await getDoc(doc(db, "registrations", user.uid));
+    const response = document.data();
+    setUserData(response);
 
-      // If user has a team code, fetch team data
-      if (response?.teamCode) {
-        const teamDoc = await getDoc(doc(db, "teams", response.teamCode));
-        if (teamDoc.exists()) {
-          const teamInfo = teamDoc.data();
-          setTeamData(teamInfo);
+    // If user has a team code, fetch team data
+    if (response?.teamCode) {
+      const teamDoc = await getDoc(doc(db, "teams", response.teamCode));
+      if (teamDoc.exists()) {
+        const teamInfo = teamDoc.data();
+        setTeamData(teamInfo);
+        setTeamNameInput(teamInfo.teamName || "");
 
-          // Load problem statement from team
-          if (teamInfo.problemStatement) {
-            setProblemStatement(teamInfo.problemStatement);
-            setSolution(teamInfo.solution || "");
-            setTechStack(teamInfo.techStack || "");
-            setHasProblemStatement(true);
-          }
-
-          // Fetch all team members
-          const membersData = await Promise.all(
-            teamInfo.memberIds.map(async (uid: string) => {
-              const memberDoc = await getDoc(doc(db, "registrations", uid));
-              if (memberDoc.exists()) {
-                const r = memberDoc.data();
-                return {
-                  label: r.firstName,
-                  lastName: r.lastName,
-                  userId: memberDoc.id,
-                  image: r.displayPicture,
-                  profession: r.university === "Other" ? r.otherUniversity : r.university,
-                  email: r.email,
-                  gender: r.gender,
-                } as TeamMember;
-              }
-              return null;
-            })
-          );
-          setTeamMembers(membersData.filter((m) => m !== null) as TeamMember[]);
+        // Load problem statement from team
+        if (teamInfo.problemStatement) {
+          setProblemStatement(teamInfo.problemStatement);
+          setSolution(teamInfo.solution || "");
+          setTechStack(teamInfo.techStack || "");
+          setHasProblemStatement(true);
         }
+
+        // Fetch all team members
+        const membersData = await Promise.all(
+          teamInfo.memberIds.map(async (uid: string) => {
+            const memberDoc = await getDoc(doc(db, "registrations", uid));
+            if (memberDoc.exists()) {
+              const r = memberDoc.data();
+              return {
+                label: r.firstName,
+                lastName: r.lastName,
+                userId: memberDoc.id,
+                image: r.displayPicture,
+                profession: r.university === "Other" ? r.otherUniversity : r.university,
+                email: r.email,
+                gender: r.gender,
+              } as TeamMember;
+            }
+            return null;
+          })
+        );
+        setTeamMembers(membersData.filter((m) => m !== null) as TeamMember[]);
       }
-    });
+    } else {
+      setTeamData(undefined);
+      setTeamMembers([]);
+    }
+  };
+
+  useEffect(() => {
+    loadProfileData();
   }, [user]);
+
+  const handleJoinTeam = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = joinTeamCode.trim();
+    if (!code || !user?.uid) return;
+
+    setJoining(true);
+    try {
+      const teamRef = doc(db, "teams", code);
+      const teamSnap = await getDoc(teamRef);
+      if (!teamSnap.exists()) {
+        alert("Invalid team code. Please check and try again.");
+        return;
+      }
+
+      const teamInfo = teamSnap.data();
+      const memberIds: string[] = teamInfo.memberIds || [];
+      if (memberIds.length >= 4) {
+        alert("This team is already full (maximum 4 members).");
+        return;
+      }
+
+      await updateDoc(teamRef, {
+        memberIds: arrayUnion(user.uid),
+      });
+      await updateDoc(doc(db, "registrations", user.uid), {
+        teamCode: code,
+        role: "member",
+      });
+
+      setJoinTeamCode("");
+      await loadProfileData();
+      alert("Successfully joined the team!");
+    } catch (error) {
+      console.error("Error joining team:", error);
+      alert("Failed to join team. Please try again.");
+    } finally {
+      setJoining(false);
+    }
+  };
+
+  const handleUpdateTeamName = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const newName = teamNameInput.trim();
+    if (!newName || !userData?.teamCode || userData?.role !== "leader") return;
+
+    setUpdatingTeamName(true);
+    try {
+      await updateDoc(doc(db, "teams", userData.teamCode), {
+        teamName: newName,
+      });
+      setTeamData((prev: any) => (prev ? { ...prev, teamName: newName } : prev));
+      setIsEditingTeamName(false);
+    } catch (error) {
+      console.error("Error updating team name:", error);
+      alert("Failed to update team name. Please try again.");
+    } finally {
+      setUpdatingTeamName(false);
+    }
+  };
+
+  const handleRemoveMember = async (memberUid: string) => {
+    if (!userData?.teamCode || userData?.role !== "leader" || memberUid === user?.uid) return;
+
+    setRemovingUid(memberUid);
+    try {
+      await updateDoc(doc(db, "teams", userData.teamCode), {
+        memberIds: arrayRemove(memberUid),
+      });
+      await updateDoc(doc(db, "registrations", memberUid), {
+        teamCode: "",
+        role: "",
+      });
+      setTeamMembers((prev) => prev.filter((m) => m.userId !== memberUid));
+    } catch (error) {
+      console.error("Error removing member:", error);
+      alert("Failed to remove member. Please try again.");
+    } finally {
+      setRemovingUid(null);
+    }
+  };
 
   const handleSaveProblemStatement = async () => {
     if (!user?.uid) return;
@@ -303,11 +387,51 @@ export default function Profile() {
             {userData?.teamCode && teamData && (
               <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-between mb-4">
-                  <div>
+                  <div className="flex-1">
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white">Your Team</h2>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      {teamData.teamName} (Code: {teamData.teamCode})
-                    </p>
+                    {isEditingTeamName ? (
+                      <form onSubmit={handleUpdateTeamName} className="flex items-center gap-2 mt-1">
+                        <input
+                          type="text"
+                          value={teamNameInput}
+                          onChange={(e) => setTeamNameInput(e.target.value)}
+                          className="px-2.5 py-1 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                          required
+                        />
+                        <button
+                          type="submit"
+                          disabled={updatingTeamName}
+                          className="px-3 py-1 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+                        >
+                          {updatingTeamName ? "Saving..." : "Save"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsEditingTeamName(false);
+                            setTeamNameInput(teamData.teamName || "");
+                          }}
+                          className="px-2 py-1 text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </form>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          {teamData.teamName} (Code: {teamData.teamCode})
+                        </p>
+                        {userData?.role === "leader" && (
+                          <button
+                            type="button"
+                            onClick={() => setIsEditingTeamName(true)}
+                            className="text-xs text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                          >
+                            Edit Name
+                          </button>
+                        )}
+                      </div>
+                    )}
                     {teamData.allottedClassroom && (
                       <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mt-1">
                         📍 Classroom: {teamData.allottedClassroom}
@@ -336,18 +460,47 @@ export default function Profile() {
                           <p className="text-sm text-gray-600 dark:text-gray-400">{member.profession}</p>
                           <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{member.email}</p>
                         </div>
-                        <span
-                          className={`text-xs px-2 py-1 rounded ${member.gender === "He/Him"
-                            ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
-                            : "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400"
-                            }`}
-                        >
-                          {member.gender}
-                        </span>
+                        <div className="flex flex-col items-end gap-2">
+                          <span
+                            className={`text-xs px-2 py-1 rounded ${member.gender === "He/Him"
+                              ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                              : "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400"
+                              }`}
+                          >
+                            {member.gender}
+                          </span>
+                          {userData?.role === "leader" && member.userId !== user?.uid && (
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveMember(member.userId)}
+                              disabled={removingUid === member.userId}
+                              className="text-xs text-red-600 dark:text-red-400 hover:underline disabled:opacity-50 cursor-pointer"
+                            >
+                              {removingUid === member.userId ? "Removing..." : "Remove"}
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   ))}
                 </div>
+                <form onSubmit={handleJoinTeam} className="flex flex-col sm:flex-row gap-3 mt-4">
+                  <input
+                    type="text"
+                    value={joinTeamCode}
+                    onChange={(e) => setJoinTeamCode(e.target.value)}
+                    placeholder="Enter Team Code"
+                    required
+                    className="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white text-sm"
+                  />
+                  <button
+                    type="submit"
+                    disabled={joining}
+                    className="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+                  >
+                    {joining ? "Joining..." : "Join Team"}
+                  </button>
+                </form>
               </div>
             )}
 
@@ -355,11 +508,28 @@ export default function Profile() {
             {!userData?.teamCode && (
               <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Team Status</h2>
-                <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
+                <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg mb-4">
                   <p className="text-center font-medium text-amber-800 dark:text-amber-200">
                     ℹ️ You are not assigned to a team yet. Contact admin for team assignment.
                   </p>
                 </div>
+                <form onSubmit={handleJoinTeam} className="flex flex-col sm:flex-row gap-3 mt-4">
+                  <input
+                    type="text"
+                    value={joinTeamCode}
+                    onChange={(e) => setJoinTeamCode(e.target.value)}
+                    placeholder="Enter Team Code"
+                    required
+                    className="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white text-sm"
+                  />
+                  <button
+                    type="submit"
+                    disabled={joining}
+                    className="px-5 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+                  >
+                    {joining ? "Joining..." : "Join Team"}
+                  </button>
+                </form>
               </div>
             )}
 

@@ -2,27 +2,7 @@
 import React, { useMemo, useState } from "react";
 import scheduleJSON from "@/data/schedule.json";
 import sessionsJSON from "@/data/sessions.json";
-
-interface EnrichedSlot {
-  id: string;
-  startTime: string;
-  endTime: string;
-  startMinutes: number;
-  endMinutes: number;
-  title: string;
-  description: string;
-  track: string;
-  time: string;
-  duration: string;
-  pillClass: string;
-  dotColor: string;
-}
-
-interface DaySchedule {
-  day: string;
-  date: string;
-  slots: EnrichedSlot[];
-}
+import type { DaySchedule, EnrichedSlot } from "@/interfaces/schedule";
 
 function toMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(":").map(Number);

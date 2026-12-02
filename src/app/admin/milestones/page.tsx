@@ -14,16 +14,7 @@ import {
 import { useRouter } from "next/navigation";
 import { Assignment, Add, Edit, Delete, Check, Close, Visibility, VisibilityOff } from "@mui/icons-material";
 import milestonesData from "@/data/milestones.json";
-
-interface Milestone {
-  id: string;
-  title: string;
-  format: string;
-  time: string;
-  description?: string;
-  enabled: boolean;
-  createdAt?: Date;
-}
+import type { Milestone } from "@/interfaces/admin";
 
 export default function MilestoneManagement() {
   const user = useAuthContext();

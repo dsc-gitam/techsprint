@@ -7,23 +7,7 @@ import {
   query,
 } from "firebase/firestore";
 import { EmojiEvents, Fullscreen, Refresh } from "@mui/icons-material";
-
-interface Team {
-  teamName: string;
-  teamCode: string;
-  allottedClassroom?: string;
-  totalScore: number;
-  milestone_one_score?: any;
-  milestone_two_score?: any;
-  milestone_three_score?: any;
-  milestone_four_score?: any;
-  milestone_five_score?: any;
-  milestone_six_score?: any;
-  milestone_seven_score?: any;
-  milestone_eight_score?: any;
-  milestone_nine_score?: any;
-  milestone_ten_score?: any;
-}
+import type { LeaderboardTeam as Team } from "@/interfaces/leaderboard";
 
 export default function LiveLeaderboard() {
   const [teams, setTeams] = useState<Team[]>([]);

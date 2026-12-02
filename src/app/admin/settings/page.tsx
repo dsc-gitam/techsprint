@@ -4,7 +4,7 @@ import { useAuthContext } from "@/context/AuthContext";
 import { db } from "@/lib/firebase";
 import { doc, getDoc, updateDoc, Timestamp } from "firebase/firestore";
 import { Settings, Visibility, VisibilityOff, Save } from "@mui/icons-material";
-import Loader from "@/components/LoadingAnimation/page";
+import Loader from "@/components/loading-animation/page";
 
 export default function AdminSettingsPage() {
   const user = useAuthContext();
@@ -115,22 +115,20 @@ export default function AdminSettingsPage() {
             <div className="flex items-center gap-4 mb-4">
               <button
                 onClick={() => setLeaderboardVisible(true)}
-                className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${
-                  leaderboardVisible
+                className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${leaderboardVisible
                     ? "bg-green-500 text-white shadow-lg"
                     : "bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600"
-                }`}
+                  }`}
               >
                 <Visibility className="mr-2" />
                 Visible
               </button>
               <button
                 onClick={() => setLeaderboardVisible(false)}
-                className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${
-                  !leaderboardVisible
+                className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${!leaderboardVisible
                     ? "bg-red-500 text-white shadow-lg"
                     : "bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600"
-                }`}
+                  }`}
               >
                 <VisibilityOff className="mr-2" />
                 Hidden

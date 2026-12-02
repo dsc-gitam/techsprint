@@ -22,28 +22,7 @@ import {
   Search,
   Download,
 } from "@mui/icons-material";
-
-interface CheckinRecord {
-  id: string;
-  userId: string;
-  teamCode: string;
-  type: string;
-  timestamp: any;
-  scannedBy: string;
-  location: string;
-}
-
-interface UserStats {
-  userId: string;
-  name: string;
-  email: string;
-  teamCode: string;
-  teamName: string;
-  checkIns: CheckinRecord[];
-  checkOuts: CheckinRecord[];
-  swagDelivered: boolean;
-  photoboothCount: number;
-}
+import type { CheckinRecord, UserStats } from "@/interfaces/staff";
 
 export default function Analytics() {
   const user = useAuthContext();

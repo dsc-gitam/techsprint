@@ -5,13 +5,7 @@ import { doc, setDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { User } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-
-interface ProfileModalProps {
-    user: User;
-    isOpen: boolean;
-    onClose: () => void;
-    onComplete: () => void;
-}
+import type { ProfileModalProps } from '@/interfaces/profile';
 
 export default function ProfileModal({ user, isOpen, onClose, onComplete }: ProfileModalProps) {
     const [formData, setFormData] = useState({

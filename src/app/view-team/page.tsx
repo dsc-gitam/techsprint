@@ -1,5 +1,5 @@
 "use client";
-import Loader from "@/components/LoadingAnimation/page";
+import Loader from "@/components/loading-animation/page";
 import { useAuthContext } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 
@@ -47,7 +47,7 @@ export default function Confirmation() {
     const [teamSearchAutocomplete, setTeamSearchAutocomplete] =
         useState<null | Attendee>(null);
     const [teamName, setTeamName] = useState<string>("");
-    const [teamNumber, setTeamNumber] = useState<number>(-1);
+    const [teamCode, setTeamCode] = useState<string>("");
     const [github_profile, setGithubProfile] = useState<string>("");
     const [linkedin_profile, setLinkedinProfile] = useState<string>("");
     const [tshirt_size, setTshirtSize] = useState<string>("");
@@ -100,7 +100,7 @@ export default function Confirmation() {
             // console.log(snapshot.docs);
             const teamDetails = snapshot.docs[0].data();
             setTeamName(teamDetails.teamName);
-            setTeamNumber(teamDetails.teamNumber);
+            setTeamCode(teamDetails.teamCode || teamDetails.referralCode || "");
             const rp = (await Promise.all(teamDetails.participants.map(async (uid: string) => {
                 const s = await getDocs(
                     query(
@@ -143,7 +143,7 @@ export default function Confirmation() {
                         <div className="md:grow md:pt-[30px] md:pl-[40px] pt-[20px] pb-6 md:pb-[unset]">
                             <h1 className="text-2xl md:text-6xl font-bold text-black">You're in.</h1>
                             <h2 className="text-xl md:text-4xl font-medium mt-2 text-black">
-                                {teamName} #{teamNumber == -1 ? "" : teamNumber}
+                                {teamName} {teamCode ? `#${teamCode}` : ""}
                             </h2>
 
                             <p className="mt-3 text-lg text-black/80">TechSprint 2027</p>

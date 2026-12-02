@@ -1,5 +1,5 @@
 "use client";
-import Loader from "@/components/LoadingAnimation/page";
+import Loader from "@/components/loading-animation/page";
 import { useAuthContext } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 
@@ -51,18 +51,18 @@ export default function Confirmation() {
   const [teamSearchAutocomplete, setTeamSearchAutocomplete] =
     useState<null | Attendee>(null);
   const [teamName, setTeamName] = useState<string>("");
-  const [teamNumber, setTeamNumber] = useState<number>(-1);
+  const [teamCode, setTeamCode] = useState<string>("");
   const [github_profile, setGithubProfile] = useState<string>("");
   const [linkedin_profile, setLinkedinProfile] = useState<string>("");
   const [tshirt_size, setTshirtSize] = useState<string>("");
   const [isCompleteRegistration, setIsCompleteRegistration] = useState(false);
 
   useEffect(() => {
-    alert("Team editing is closed.");
-    router.push("/profile");
-    return;
+    // alert("Team editing is closed.");
+    // router.push("/profile");
+    // return;
 
-    if (user === null) {
+    if (!user) {
       alert("Please login to register for TechSprint 2027");
       window.location.href = "/";
       return;
@@ -108,7 +108,7 @@ export default function Confirmation() {
       // console.log(snapshot.docs);
       const teamDetails = snapshot.docs[0].data();
       setTeamName(teamDetails.teamName);
-      setTeamNumber(teamDetails.teamNumber);
+      setTeamCode(teamDetails.teamCode || teamDetails.referralCode || "");
       const rp = (
         (await Promise.all(
           teamDetails.participants.map(async (uid: string) => {
@@ -146,7 +146,6 @@ export default function Confirmation() {
 
     await updateDoc(doc(db, "teams", teamName), {
       teamName: teamName,
-      teamNumber: teamNumber,
       participants: team.map((e) => e.userId),
     });
     await Promise.all(
@@ -173,7 +172,7 @@ export default function Confirmation() {
           <div className="md:grow md:pt-[30px] md:pl-[40px] pt-[20px] pb-[40px] md:pb-[unset]">
             <h1 className="text-2xl md:text-6xl font-bold">Edit Team</h1>
             <h2 className="text-xl md:text-4xl font-medium mt-2">
-              {teamName} #{teamNumber == -1 ? "" : teamNumber}
+              {teamName} {teamCode ? `#${teamCode}` : ""}
             </h2>
 
             <p className="mt-3 text-lg">TechSprint 2027</p>
