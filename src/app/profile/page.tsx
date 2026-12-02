@@ -25,7 +25,7 @@ export default function Profile() {
   const [teamData, setTeamData] = useState<any>(undefined);
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [tabIndex, setTabIndex] = useState(0);
-  
+
   // Problem statement states
   const [problemStatement, setProblemStatement] = useState("");
   const [solution, setSolution] = useState("");
@@ -35,10 +35,10 @@ export default function Profile() {
   const [hasProblemStatement, setHasProblemStatement] = useState(false);
   const [joinTeamCode, setJoinTeamCode] = useState("");
   const [joining, setJoining] = useState(false);
-  
-  // Check if editing is allowed (until Jan 2nd, 3PM 2026)
-  const isEditingAllowed = new Date() < new Date('2026-01-02T15:00:00');
-  
+
+  // Check if editing is allowed (until Jan 31st 2027, 11:59PM)
+  const isEditingAllowed = new Date() < new Date('2027-01-31T11:59:00+05:30');
+
   useEffect(() => {
     if (user == null || user === undefined) {
       return;
@@ -46,7 +46,7 @@ export default function Profile() {
     getDoc(doc(db, "registrations", user.uid)).then(async (document) => {
       const response = document.data();
       setUserData(response);
-      
+
       // If user has a team code, fetch team data
       if (response?.teamCode) {
         const teamDoc = await getDoc(doc(db, "teams", response.teamCode));
@@ -61,7 +61,7 @@ export default function Profile() {
             setTechStack(teamInfo.techStack || "");
             setHasProblemStatement(true);
           }
-          
+
           // Fetch all team members
           const membersData = await Promise.all(
             teamInfo.memberIds.map(async (uid: string) => {
@@ -89,13 +89,13 @@ export default function Profile() {
 
   const handleSaveProblemStatement = async () => {
     if (!user?.uid) return;
-    
+
     // Only leader can edit
     if (userData?.role !== "leader") {
       alert("Only team leaders can edit the problem statement.");
       return;
     }
-    
+
     setSaving(true);
     try {
       // Save to team document
@@ -122,7 +122,7 @@ export default function Profile() {
     <div className="min-h-screen bg-white dark:bg-[#0a0a0a] py-8 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          
+
           {/* LEFT SIDE - Profile Info & QR Code */}
           <div className="flex flex-col items-center space-y-6">
             {user !== null && user.photoURL !== null && userData != undefined && (
@@ -138,17 +138,16 @@ export default function Profile() {
                   </p>
                   <p className="text-base text-gray-600 dark:text-gray-400">{userData.university}</p>
                   <p
-                    className={`text-sm mt-1 ${
-                      userData.gender === "He/Him" ? "text-blue-500" : "text-pink-500"
-                    }`}
+                    className={`text-sm mt-1 ${userData.gender === "He/Him" ? "text-blue-500" : "text-pink-500"
+                      }`}
                   >
                     {userData.gender}
                   </p>
-                  
+
                   {/* Team Referral Code Section for Team Leads */}
 
                 </div>
-                
+
                 {/* QR Code Section */}
                 <div className="w-full bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700">
                   <p className="text-lg font-medium text-gray-900 dark:text-white mb-4 text-center">Your QR Code</p>
@@ -161,7 +160,7 @@ export default function Profile() {
                     />
                   </div>
                 </div>
-                
+
                 <Link href="?signout" className="w-full">
                   <div className="w-full text-center border-2 border-red-300 dark:border-red-500 rounded-xl text-red-500 px-4 py-3 font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
                     Sign Out
@@ -170,10 +169,10 @@ export default function Profile() {
               </>
             )}
           </div>
-          
+
           {/* RIGHT SIDE - Problem Statement & Team View */}
           <div className="flex flex-col space-y-6">
-            
+
             {/* Problem Statement Form */}
             <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between mb-4">
@@ -187,7 +186,7 @@ export default function Profile() {
                   </button>
                 )}
               </div>
-              
+
               {userData?.role === "leader" && (!hasProblemStatement || isEditingProblem) ? (
                 // Edit Mode
                 <div className="space-y-4">
@@ -203,7 +202,7 @@ export default function Profile() {
                       className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                     />
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
                       Solution Description
@@ -216,7 +215,7 @@ export default function Profile() {
                       className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                     />
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
                       Tech Stack
@@ -229,7 +228,7 @@ export default function Profile() {
                       className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     />
                   </div>
-                  
+
                   <div className="flex gap-3">
                     <button
                       onClick={handleSaveProblemStatement}
@@ -247,10 +246,10 @@ export default function Profile() {
                       </button>
                     )}
                   </div>
-                  
+
                   {!isEditingAllowed && (
                     <p className="text-sm text-amber-600 dark:text-amber-400 mt-2">
-                      ⚠️ Editing is no longer allowed after January 1st, 2026
+                      ⚠️ Editing is no longer allowed after January 31st, 2027
                     </p>
                   )}
                 </div>
@@ -265,7 +264,7 @@ export default function Profile() {
                       {problemStatement || "Not set"}
                     </p>
                   </div>
-                  
+
                   {solution && (
                     <div>
                       <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
@@ -276,7 +275,7 @@ export default function Profile() {
                       </p>
                     </div>
                   )}
-                  
+
                   {techStack && (
                     <div>
                       <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
@@ -287,18 +286,18 @@ export default function Profile() {
                       </p>
                     </div>
                   )}
-                  
+
                   {!isEditingAllowed && (
                     <div className="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
                       <p className="text-sm text-amber-800 dark:text-amber-200">
-                        ℹ️ Problem statement editing closed on January 1st, 2026
+                        ℹ️ Problem statement editing closed on January 31st, 2027
                       </p>
                     </div>
                   )}
                 </div>
               )}
             </div>
-            
+
             {/* Join Team Section - Removed, team assignment is now handled by admin */}
             {/* Team View Section */}
             {userData?.teamCode && teamData && (
@@ -317,7 +316,7 @@ export default function Profile() {
                   </div>
                   <PeopleOutline className="text-gray-400" fontSize="large" />
                 </div>
-                
+
                 <div className="space-y-3">
                   {teamMembers.map((member, index) => (
                     <div
@@ -338,11 +337,10 @@ export default function Profile() {
                           <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{member.email}</p>
                         </div>
                         <span
-                          className={`text-xs px-2 py-1 rounded ${
-                            member.gender === "He/Him"
-                              ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
-                              : "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400"
-                          }`}
+                          className={`text-xs px-2 py-1 rounded ${member.gender === "He/Him"
+                            ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                            : "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400"
+                            }`}
                         >
                           {member.gender}
                         </span>
@@ -364,9 +362,9 @@ export default function Profile() {
                 </div>
               </div>
             )}
-            
+
           </div>
-          
+
         </div>
       </div>
     </div>

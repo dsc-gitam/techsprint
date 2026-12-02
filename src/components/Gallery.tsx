@@ -1,6 +1,6 @@
 export default function Gallery() {
   // Cloudinary base with auto-format, auto-quality, and responsive sizing
-  const cloudinaryBase = "https://res.cloudinary.com/dlhw4q5rh/image/upload/f_auto,q_auto,w_800";
+  const cloudinaryBase = "https://res.cloudinary.com/dlhw4q5rh/image/upload/";
 
   return (
     <div className="photos_grid">

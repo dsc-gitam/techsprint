@@ -95,7 +95,7 @@ export default function Scanner() {
 
   const startScanning = () => {
     setScanning(true);
-    
+
     // Delay scanner initialization to ensure DOM element is rendered
     setTimeout(() => {
       const html5QrcodeScanner = new Html5QrcodeScanner(
@@ -130,7 +130,7 @@ export default function Scanner() {
   const handleScan = async (uid: string) => {
     setProcessing(true);
     console.log("🔍 QR Code Scanned - UID:", uid);
-    
+
     try {
       // Fetch user data
       const userDoc = await getDoc(doc(db, "registrations", uid));
@@ -151,7 +151,7 @@ export default function Scanner() {
         payment_status: userData.payment_status,
         role: userData.role,
       });
-      
+
       // Check if user has checked in (required for swag/photobooth/lunch/dinner)
       if (selectedAction === "swag" || selectedAction === "photobooth" || selectedAction === "lunch" || selectedAction === "dinner") {
         const checkInQuery = query(
@@ -166,10 +166,10 @@ export default function Scanner() {
           return;
         }
       }
-      
+
       // Check payment status for swag/photobooth
-      if ((selectedAction === "swag" || selectedAction === "photobooth") && 
-          userData.payment_status !== "captured") {
+      if ((selectedAction === "swag" || selectedAction === "photobooth") &&
+        userData.payment_status !== "captured") {
         alert("❌ Payment not confirmed. Cannot proceed with this action.");
         setProcessing(false);
         return;
@@ -287,7 +287,7 @@ export default function Scanner() {
         type: selectedAction,
         timestamp: serverTimestamp(),
         scannedBy: user!.uid,
-        location: "Tech Sprint 2026",
+        location: "TechSprint 2027",
       });
 
       // For photobooth, redirect to capture page
@@ -376,11 +376,10 @@ export default function Scanner() {
                   <button
                     key={action}
                     onClick={() => setSelectedAction(action)}
-                    className={`flex items-center justify-center gap-2 px-2 md:px-4 py-2 md:py-3 rounded-lg text-sm md:text-base font-medium transition-all ${
-                      selectedAction === action
+                    className={`flex items-center justify-center gap-2 px-2 md:px-4 py-2 md:py-3 rounded-lg text-sm md:text-base font-medium transition-all ${selectedAction === action
                         ? `${getActionColor(action)} text-white border-2`
                         : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-2 border-transparent hover:border-gray-400"
-                    }`}
+                      }`}
                   >
                     {getActionIcon(action)}
                     <span className="capitalize hidden sm:inline">{action.replace("-", " ")}</span>
@@ -393,7 +392,7 @@ export default function Scanner() {
             {/* Scanner Section */}
             <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-4 md:p-6 border border-gray-200 dark:border-gray-700">
               <h2 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-3 md:mb-4">Scan QR Code</h2>
-              
+
               {!scanning && !scannedUser && (
                 <div>
                   <button
@@ -474,11 +473,10 @@ export default function Scanner() {
                       </div>
                       <div>
                         <p className="text-gray-600 dark:text-gray-400">Payment</p>
-                        <p className={`font-medium ${
-                          scannedUser.payment_status === "captured"
+                        <p className={`font-medium ${scannedUser.payment_status === "captured"
                             ? "text-green-600 dark:text-green-400"
                             : "text-red-600 dark:text-red-400"
-                        }`}>
+                          }`}>
                           {scannedUser.payment_status === "captured" ? "✅ Confirmed" : "❌ Pending"}
                         </p>
                       </div>

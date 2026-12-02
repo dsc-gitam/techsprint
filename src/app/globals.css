@@ -23,6 +23,7 @@
     --color-google-green: var(--google-green);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    --font-sans: 'Funnel Sans', sans-serif;
 }
 
 /* Dark mode preference */
@@ -37,7 +38,7 @@
 body {
     color: var(--foreground);
     background: var(--background);
-    font-family: 'Google Sans', 'Roboto', sans-serif;
+    font-family: 'Funnel Sans', sans-serif;
     overflow-x: hidden;
 }
 
@@ -56,7 +57,7 @@ input,
 button,
 textarea,
 select {
-    font-family: 'Google Sans', 'Roboto', sans-serif;
+    font-family: 'Funnel Sans', sans-serif;
 }
 
 h1,
@@ -64,13 +65,16 @@ h2,
 h3,
 h4,
 h5,
-h6,
+h6 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
 p,
 span,
 a,
 li,
 label {
-    font-family: 'Google Sans', 'Roboto', sans-serif;
+    font-family: 'Funnel Sans', sans-serif;
 }
 
 /* Utility for Google Sans if hosted or imported */

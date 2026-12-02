@@ -4,13 +4,13 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+  apiKey: "AIzaSyD688trZA3gTld1J_kzc8XrxGeBT9kn7Qw",
+  authDomain: "techsprint-gitam.firebaseapp.com",
+  projectId: "techsprint-gitam",
+  storageBucket: "techsprint-gitam.firebasestorage.app",
+  messagingSenderId: "867844819618",
+  appId: "1:867844819618:web:9b9c31503e878da90325fb",
+  measurementId: "G-X0TE85K7X5"
 };
 
 // Initialize Firebase

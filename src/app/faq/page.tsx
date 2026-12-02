@@ -35,15 +35,15 @@ export default function Page() {
             <br />
             <h3>Date and location</h3>
             <p className="mb-4">
-              Google TechSprint 2026 will take place on Day 1 & Day 2 at GITAM
+              Google TechSprint 2027 will take place on Day 1 & Day 2 at GITAM
               University, Visakhapatnam.
             </p>
             <p className="mb-4">
               To see a detailed schedule of events
-              and activities, be sure to visit the TechSprint 2026 website, and
+              and activities, be sure to visit the TechSprint 2027 website, and
               follow us on social media for updates. You can also follow the
               conversation about
-              TechSprint 2026 via official hashtags <b>#TechSprint2026</b>. In addition,
+              TechSprint 2027 via official hashtags <b>#TechSprint2027</b>. In addition,
               we'll be emailing attendees with important information and updates
               leading up to the event.
             </p>
@@ -55,7 +55,7 @@ export default function Page() {
             </p>
             <br />
             <h3>Language</h3>
-            <p>All presentations at TechSprint 2026 Vizag will be in English.</p>
+            <p>All presentations at TechSprint 2027 Vizag will be in English.</p>
             <br />
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function Page() {
               </li>
               <li>
                 By registering and accepting any discounts, gifts, or items of
-                value related to TechSprint 2026 Vizag, you certify that you are able
+                value related to TechSprint 2027 Vizag, you certify that you are able
                 to do so in compliance with applicable laws and the internal rules
                 of your organization.
               </li>
@@ -105,14 +105,14 @@ export default function Page() {
                 void without any responsibility to Techsprint Vizag.
               </li>
               <li>
-                Attendees aren’t permitted to bring guests to TechSprint 2026 Vizag.
+                Attendees aren’t permitted to bring guests to TechSprint 2027 Vizag.
               </li>
               <li>
                 If you have someone traveling with you, they’ll need to register
                 themselves and purchase an attendee ticket.
               </li>
               <li>
-                Photographs and/or video taken at TechSprint 2026 Vizag by Techsprint Vizag,
+                Photographs and/or video taken at TechSprint 2027 Vizag by Techsprint Vizag,
                 or others on behalf of Techsprint Vizag, may include your image or
                 likeness.
               </li>
@@ -135,15 +135,15 @@ export default function Page() {
               </li>
               <li>
                 You agree to be solely responsible for your own safety,
-                belongings, and well-being while participating in TechSprint 2026
+                belongings, and well-being while participating in TechSprint 2027
                 Vizag.
               </li>
               <li>
-                Techsprint Vizag won't be liable for your participation in TechSprint 2026
+                Techsprint Vizag won't be liable for your participation in TechSprint 2027
                 Vizag.
               </li>
               <li>
-                No solicitation or selling of items or services is allowed at TechSprint 2026 Vizag.
+                No solicitation or selling of items or services is allowed at TechSprint 2027 Vizag.
               </li>
               <li>
                 Any attendee conducting these activities may be removed from the
@@ -163,7 +163,7 @@ export default function Page() {
           <div className="mt-6 md:mt-[unset]">
             <h3>Event Attire</h3>
             <p>
-              TechSprint 2026 Vizag is a developer event, so please be comfortable and
+              TechSprint 2027 Vizag is a developer event, so please be comfortable and
               casual. There is no enforced dress code.
             </p>
             <h3>Onsite food & beverages</h3>
@@ -175,7 +175,7 @@ export default function Page() {
             <p>Smoking is strictly prohibited in the venue.</p>
             <h3>No Soliciting</h3>
             <p>
-              No solicitation or selling of items or services is allowed at TechSprint 2026 Vizag. Any attendee conducting these activities may be
+              No solicitation or selling of items or services is allowed at TechSprint 2027 Vizag. Any attendee conducting these activities may be
               removed from the conference.
             </p>
             <h3>Community Guidelines</h3>

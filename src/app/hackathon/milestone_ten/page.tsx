@@ -77,7 +77,7 @@ export default function Page() {
                 </div>
               </div>
               <p className="text-gray-700 dark:text-gray-300">
-                Thank you for participating in Tech Sprint 2026! Your project will be reviewed by our judges. Good luck! 🚀
+                Thank you for participating in TechSprint 2027! Your project will be reviewed by our judges. Good luck! 🚀
               </p>
             </div>
           ) : (
@@ -85,29 +85,29 @@ export default function Page() {
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">
                 Upload Your Final Submission
               </h3>
-              
+
               <form
                 onSubmit={async (f) => {
                   f.preventDefault();
                   setLoader(true);
-                  
+
                   try {
                     const file = new FormData(f.currentTarget).get("submission");
-                    
+
                     if (!file || !(file as File).name) {
                       alert("Please select a file to upload");
                       setLoader(false);
                       return;
                     }
-                    
+
                     const r = ref(
                       storage,
                       `milestone_ten/${teamDocId}/${(file as File).name}`
                     );
-                    
+
                     await uploadBytes(r, file as File);
                     const dUrl = await getDownloadURL(r);
-                    
+
                     if (teamDocId != undefined) {
                       await updateDoc(doc(db, "teams", teamDocId), {
                         milestone_ten_link: dUrl,
@@ -115,7 +115,7 @@ export default function Page() {
                         milestone_ten_time: serverTimestamp(),
                         milestone_ten_score: {},
                       });
-                      
+
                       alert("✅ Final submission uploaded successfully!");
                       setHasSubmitted(true);
                       setSubmissionTime(new Date().toLocaleString());
@@ -180,7 +180,7 @@ export default function Page() {
           )}
         </div>
       </div>
-      
+
       {isLoading && (
         <div className="fixed top-0 left-0 bg-white dark:bg-[#0a0a0a] w-full h-full z-50">
           <Loader />

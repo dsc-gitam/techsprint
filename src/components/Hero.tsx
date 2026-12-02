@@ -6,6 +6,7 @@ import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, User } from 'f
 import { useRouter } from 'next/navigation';
 import GetUserProgress from '@/utils/getUserProgress';
 import Progress from '@/utils/progress';
+import { isRegistrationOpen } from '@/utils/registration';
 import CalendarMonth from '@mui/icons-material/CalendarMonth';
 import MapOutlined from '@mui/icons-material/MapOutlined';
 
@@ -38,22 +39,24 @@ export default function Hero() {
             return;
         }
 
-        // const provider = new GoogleAuthProvider();
-        // try {
-        //     const result = await signInWithPopup(auth, provider);
-        //     router.push('/dashboard');
-        // } catch (error) {
-        //     console.error("Error signing in", error);
-        // }
+        const provider = new GoogleAuthProvider();
+        try {
+            await signInWithPopup(auth, provider);
+            router.push('/dashboard');
+        } catch (error) {
+            console.error("Error signing in", error);
+        }
     };
 
+    const registrationOpen = isRegistrationOpen();
+
     const getButtonText = () => {
-        if (!user) return "Sold Out";
+        if (!user) return registrationOpen ? "Register Now" : "Registration Closed";
         if (loading) return "Loading...";
 
         switch (userProgress) {
             case Progress.noApplication:
-                return "Sold Out";
+                return registrationOpen ? "Register Now" : "Registration Closed";
             case Progress.paymentPending:
             case Progress.incompleteRegistration:
             case Progress.notYetTeamMember:
@@ -62,17 +65,20 @@ export default function Hero() {
             case Progress.completeRegistrationTeamLead:
                 return "View Team";
             default:
-                return "Sold Out";
+                return registrationOpen ? "Register Now" : "Registration Closed";
         }
     };
+
+    const isRegistrationDisabled =
+        !registrationOpen && (!user || userProgress === Progress.noApplication);
 
     const getButtonStyle = () => {
         if (userProgress === Progress.completeRegistration ||
             userProgress === Progress.completeRegistrationTeamLead) {
             return "w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-green-500 text-white rounded-full text-base md:text-lg font-medium cursor-pointer hover:shadow-xl hover:scale-105 transition-all duration-300";
         }
-        if (!user || userProgress === Progress.noApplication) {
-             return "w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-gray-400 text-white rounded-full text-base md:text-lg font-medium cursor-not-allowed";
+        if (isRegistrationDisabled) {
+            return "w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-gray-400 text-white rounded-full text-base md:text-lg font-medium cursor-not-allowed";
         }
         return "w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-[#2563eb] text-white rounded-full text-base md:text-lg font-medium hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer";
     };
@@ -91,7 +97,7 @@ export default function Hero() {
                     </span>
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-medium tracking-tight mb-4 md:mb-6 leading-tight">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-medium tracking-tight mb-4 md:mb-6 leading-tighter">
                     Build the Future
                     <br />at TechSprint
                 </h1>
@@ -101,7 +107,7 @@ export default function Hero() {
                         <span className="mr-1">
                             <CalendarMonth />
                         </span>{" "}
-                        January 3-4th, 2026
+                        February 20-21, 2027
                     </span>
                     <span className="mr-4 flex items-center">
                         <span className="mr-1">
@@ -124,9 +130,9 @@ export default function Hero() {
 
                 <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-4">
                     <button
-                        onClick={isRegistered ? handleRegister : undefined}
+                        onClick={isRegistrationDisabled ? undefined : handleRegister}
                         className={getButtonStyle()}
-                        disabled={!isRegistered}
+                        disabled={loading || isRegistrationDisabled}
                     >
                         {getButtonText()}
                     </button>

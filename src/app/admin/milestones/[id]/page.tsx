@@ -22,7 +22,7 @@ export default function Page() {
   const [assignedTeams, setAssignedTeams] = useState<string[]>([]);
   const params = useParams();
   const user = useAuthContext();
-  
+
   const data =
     milestones.filter((m) => m.id == params["id"]).length > 0
       ? milestones.filter((m) => m.id == params["id"])[0]
@@ -37,7 +37,7 @@ export default function Page() {
         const teams = userData?.assignedTeams || [];
         setUserRole(role);
         setAssignedTeams(teams);
-        
+
         // Fetch milestone data
         fetchMilestonesData(data.id, role, teams).then((pages) => {
           console.log(pages);
@@ -52,15 +52,15 @@ export default function Page() {
     var responses: any[] = [];
     const documents = await getDocs(query(collection(db, "teams")));
     const isFinalMilestone = id === "milestone_ten";
-    
+
     documents.forEach((document) => {
       const response = document.data();
-      
+
       // For final milestone (10), require submission
       // For milestones 1-9, show all teams regardless of submission
       const hasSubmission = response[`${id}_link`] != undefined;
       const shouldShow = isFinalMilestone ? hasSubmission : true;
-      
+
       if (shouldShow) {
         // If judge role, only show assigned teams
         if (role === "judge") {
@@ -79,9 +79,9 @@ export default function Page() {
   const handleJudge = async (e: React.FormEvent, teamData: any) => {
     e.preventDefault();
     const fD = new FormData(e.currentTarget as HTMLFormElement);
-    
+
     const scores = rubrics.map((_, index) => parseInt(fD.get(`score-${index + 1}`) as string) || 0);
-    
+
     // Validate scores
     if (scores.some(score => score > 5 || score < 0)) {
       alert("Scores should be between 0 and 5");
@@ -91,12 +91,12 @@ export default function Page() {
     // Calculate time bonus/penalty only if submission exists (milestone 10)
     let timeBonus = 0;
     const isFinalMilestone = data?.id === "milestone_ten";
-    
+
     if (isFinalMilestone && teamData[`${data?.id}_time`]) {
       const submissionTime = new Date(teamData[`${data?.id}_time`].toDate());
-      const deadline = new Date("3 Jan 2026 16:30:00 GMT+0530");
+      const deadline = new Date("2026-01-03T16:30:00+05:30");
       const timeDiff = (submissionTime.getTime() - deadline.getTime()) / 1000 / 60; // minutes
-      
+
       if (timeDiff < -60) {
         timeBonus = -5; // Early submission penalty
       } else if (timeDiff > 30) {
@@ -119,7 +119,7 @@ export default function Page() {
         },
         { merge: true }
       );
-      
+
       alert("Scores submitted successfully!");
       fetchMilestonesData(data!.id, userRole, assignedTeams).then((pages) => {
         setUserResponses(pages);
@@ -198,7 +198,7 @@ export default function Page() {
             userResponses.map((uR, idx) => {
               const hasJudged = uR[data?.id ?? ""]?.[user!.uid] != undefined;
               const judgeScores = uR[data?.id ?? ""]?.[user!.uid] || [];
-              
+
               return (
                 <div
                   key={idx}
@@ -259,7 +259,7 @@ export default function Page() {
                       <div className="mt-3 pt-3 border-t border-green-200 dark:border-green-800">
                         <p className="text-center text-sm text-gray-600 dark:text-gray-400">
                           Total Score: <span className="font-bold text-lg text-green-700 dark:text-green-300">
-                            {judgeScores.reduce((sum, score) => sum + score, 0)}
+                            {judgeScores.reduce((sum: any, score: any) => sum + score, 0)}
                           </span>
                         </p>
                       </div>

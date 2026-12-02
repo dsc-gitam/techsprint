@@ -63,7 +63,7 @@ export default function Confirmation() {
     return;
 
     if (user === null) {
-      alert("Please login to register for TechSprint 2026");
+      alert("Please login to register for TechSprint 2027");
       window.location.href = "/";
       return;
     }
@@ -176,7 +176,7 @@ export default function Confirmation() {
               {teamName} #{teamNumber == -1 ? "" : teamNumber}
             </h2>
 
-            <p className="mt-3 text-lg">TechSprint 2026</p>
+            <p className="mt-3 text-lg">TechSprint 2027</p>
             <p>Gandhi Institute of Technology and Management, Visakhapatnam</p>
           </div>
           <img
@@ -354,7 +354,7 @@ export default function Confirmation() {
                   <PeopleOutline fontSize="large" className="text-gray-700 dark:text-gray-300" />
                   <h2 className="text-2xl font-medium mt-4 text-gray-900 dark:text-white">Team Updated.</h2>
                   <p className="text-sm mt-4 mb-8 text-gray-600 dark:text-gray-300">
-                    Excited to host your team for TechSprint 2026.
+                    Excited to host your team for TechSprint 2027.
                     <br />
                     Earn badges and have fun before the event.
                   </p>
