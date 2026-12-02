@@ -5,7 +5,7 @@
         "schedule": [
             {
                 "startTime": "09:00",
-                "endTime": "09:45",
+                "endTime": "10:00",
                 "session": 201
             },
             {
@@ -20,18 +20,13 @@
             },
             {
                 "startTime": "14:00",
-                "endTime": "15:00",
+                "endTime": "20:30",
                 "session": 205
             },
             {
                 "startTime": "15:00",
                 "endTime": "16:30",
                 "session": 206
-            },
-            {
-                "startTime": "16:30",
-                "endTime": "19:00",
-                "session": 207
             },
             {
                 "startTime": "19:00",
@@ -56,12 +51,12 @@
         "schedule": [
             {
                 "startTime": "01:00",
-                "endTime": "02:30",
+                "endTime": "05:00",
                 "session": 211
             },
             {
-                "startTime": "02:30",
-                "endTime": "05:00",
+                "startTime": "01:00",
+                "endTime": "02:30",
                 "session": 212
             },
             {

@@ -19,7 +19,7 @@ export default function PitchDeckSubmission() {
   const [submitting, setSubmitting] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
-  const deadline = new Date("4 Jan 2026 17:00:00 GMT+0530");
+  const deadline = new Date("2026-01-04T17:00:00+05:30");
   const isBeforeDeadline = new Date() < deadline;
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function PitchDeckSubmission() {
       if (teamDoc.exists()) {
         const teamInfo = teamDoc.data();
         setTeamData(teamInfo);
-        
+
         // Check if already submitted
         if (teamInfo.pitchDeckLink) {
           setHasSubmitted(true);
@@ -111,7 +111,7 @@ export default function PitchDeckSubmission() {
 
       alert("✅ Pitch deck submitted successfully!");
       setHasSubmitted(true);
-      
+
       // Refresh team data
       const teamDoc = await getDoc(doc(db, "teams", teamData.teamCode));
       if (teamDoc.exists()) {
@@ -148,16 +148,14 @@ export default function PitchDeckSubmission() {
         </div>
 
         {/* Deadline Banner */}
-        <div className={`mb-6 p-4 rounded-lg border ${
-          isBeforeDeadline
+        <div className={`mb-6 p-4 rounded-lg border ${isBeforeDeadline
             ? "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800"
             : "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800"
-        }`}>
-          <p className={`font-semibold ${
-            isBeforeDeadline
+          }`}>
+          <p className={`font-semibold ${isBeforeDeadline
               ? "text-blue-800 dark:text-blue-200"
               : "text-red-800 dark:text-red-200"
-          }`}>
+            }`}>
             {isBeforeDeadline
               ? `📅 Deadline: ${deadline.toLocaleString("en-IN", { dateStyle: "full", timeStyle: "short" })}`
               : "⚠️ Submission deadline has passed"
@@ -192,7 +190,7 @@ export default function PitchDeckSubmission() {
                 </p>
               </div>
             </div>
-            
+
             <div className="space-y-2">
               <div className="flex items-center justify-between p-3 bg-white dark:bg-[#0a0a0a] rounded-lg">
                 <span className="text-gray-700 dark:text-gray-300">Pitch Deck File</span>
@@ -236,11 +234,10 @@ export default function PitchDeckSubmission() {
             </div>
             <div>
               <p className="text-gray-600 dark:text-gray-400">Your Role</p>
-              <p className={`font-medium ${
-                userData?.role === "leader"
+              <p className={`font-medium ${userData?.role === "leader"
                   ? "text-blue-600 dark:text-blue-400"
                   : "text-gray-900 dark:text-white"
-              }`}>
+                }`}>
                 {userData?.role === "leader" ? "Team Leader ⭐" : "Team Member"}
               </p>
             </div>

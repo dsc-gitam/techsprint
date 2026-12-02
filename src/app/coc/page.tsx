@@ -27,7 +27,7 @@ const CodeOfConduct = () => {
       <div className="mx-auto">
         <h1 className="text-3xl font-bold text-gray-800 dark:text-white/70">Code of Conduct</h1>
         <p className="text-lg text-gray-600 mt-2 mb-10  dark:text-white/40 max-w-[40ch]">
-          All participants of TechSprint 2026 event, attendees, event staff, and
+          All participants of TechSprint 2027 event, attendees, event staff, and
           speakers, must abide by the following policy:
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

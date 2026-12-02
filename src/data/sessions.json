@@ -2,14 +2,14 @@
     {
         "id": "201",
         "slide": "",
-        "title": "Inauguration & Guidelines",
+        "title": "Keynote",
         "description": "Kickoff event and guidelines announcement.",
         "track": "ICT entrance",
         "link": "",
-        "time": "9:00 AM - 9:45 AM",
+        "time": "9:00 AM - 10:00 AM",
         "format": "Day 1",
         "date": "Jan 3, 2026",
-        "timeDuration": "45",
+        "timeDuration": "60",
         "speakers": []
     },
     {
@@ -106,7 +106,7 @@
     {
         "id": "209",
         "slide": "",
-        "title": "Lunch",
+        "title": "Dinner",
         "description": "Dinner break.",
         "track": "Saddarma Sadan",
         "link": "",
@@ -132,6 +132,19 @@
     {
         "id": "211",
         "slide": "",
+        "title": "Coding Period",
+        "description": "Final stretch.",
+        "track": "ICT L1 Classrooms",
+        "link": "",
+        "time": "1:00 AM - 5:00 AM",
+        "format": "Day 2",
+        "date": "Jan 4, 2026",
+        "timeDuration": "150",
+        "speakers": []
+    },
+    {
+        "id": "212",
+        "slide": "",
         "title": "Milestone 3",
         "description": "Third checkpoint.",
         "track": "",
@@ -140,19 +153,6 @@
         "format": "Day 2",
         "date": "Jan 4, 2026",
         "timeDuration": "90",
-        "speakers": []
-    },
-    {
-        "id": "212",
-        "slide": "",
-        "title": "Coding Period",
-        "description": "Final stretch.",
-        "track": "ICT L1 Classrooms",
-        "link": "",
-        "time": "2:30 AM - 5:00 AM",
-        "format": "Day 2",
-        "date": "Jan 4, 2026",
-        "timeDuration": "150",
         "speakers": []
     },
     {

@@ -3,7 +3,7 @@ import { padStart } from "lodash";
 import lottie from "lottie-web/build/player/lottie_light.min.js";
 
 // Google I/O 2019 start time
-const EVENT_DATE = new Date("January 3, 2026 09:00 GMT+5:30");
+const EVENT_DATE = new Date("February 20, 2027 09:00 GMT+5:30");
 
 const FRAME_RANGES = {
   nine: {
