@@ -1,6 +1,6 @@
 "use client"
 import { useEffect, useState } from "react";
-import Loader from "@/components/LoadingAnimation/page";
+import Loader from "@/components/loading-animation/page";
 import { auth, db } from "@/lib/firebase";
 import { useAuthContext } from "@/context/AuthContext";
 import { getDoc, doc, documentId } from "firebase/firestore";
@@ -55,22 +55,22 @@ export default function Page() {
                             <h4 className="text-2xl font-bold mb-2">👥 Team Management</h4>
                             <p className="text-blue-100">Create teams and manage payments</p>
                         </a>
-                        
+
                         <a href="/staff/scanner" className="p-6 bg-green-500 hover:bg-green-600 text-white rounded-xl transition-colors">
                             <h4 className="text-2xl font-bold mb-2">📱 QR Scanner</h4>
                             <p className="text-green-100">Check-in, swag, and photobooth</p>
                         </a>
-                        
+
                         <a href="/staff/analytics" className="p-6 bg-purple-500 hover:bg-purple-600 text-white rounded-xl transition-colors">
                             <h4 className="text-2xl font-bold mb-2">📊 Analytics</h4>
                             <p className="text-purple-100">View attendance and statistics</p>
                         </a>
-                        
+
                         <a href="/leaderboard" className="p-6 bg-yellow-500 hover:bg-yellow-600 text-white rounded-xl transition-colors">
                             <h4 className="text-2xl font-bold mb-2">🏆 Leaderboard</h4>
                             <p className="text-yellow-100">View team rankings</p>
                         </a>
-                        
+
                         <div className="p-6 bg-gray-200 dark:bg-gray-800 rounded-xl lg:col-span-2">
                             <h4 className="text-2xl font-bold mb-2">📝 Milestones</h4>
                             <div className="grid grid-cols-2 gap-2">

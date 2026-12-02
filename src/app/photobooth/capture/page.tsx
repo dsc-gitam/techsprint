@@ -6,14 +6,7 @@ import { getDoc, doc } from "firebase/firestore";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CameraAlt, PhotoCamera, Check, Delete, ArrowBack } from "@mui/icons-material";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-
-interface UserData {
-  firstName: string;
-  lastName: string;
-  teamCode: string;
-  teamName: string;
-  classroom: string;
-}
+import type { PhotoboothUserData as UserData } from "@/interfaces/photobooth";
 
 export default function StaffPhotoCapture() {
   const user = useAuthContext();

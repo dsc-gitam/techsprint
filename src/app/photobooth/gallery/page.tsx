@@ -3,15 +3,7 @@ import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
 import { collection, query, where, onSnapshot, orderBy } from "firebase/firestore";
 import { PhotoLibrary, Close, FilterList } from "@mui/icons-material";
-
-interface Photo {
-  id: string;
-  userName: string;
-  teamName: string;
-  classroom: string;
-  photoUrl: string;
-  printedAt: any;
-}
+import type { Photo } from "@/interfaces/photobooth";
 
 export default function PhotoGallery() {
   const [photos, setPhotos] = useState<Photo[]>([]);

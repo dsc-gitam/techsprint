@@ -5,14 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ref, listAll, getDownloadURL } from "firebase/storage";
 import { collection, query, where, getDocs, addDoc, serverTimestamp, getDoc, doc } from "firebase/firestore";
 import { Check, PhotoLibrary, Print, ArrowBack } from "@mui/icons-material";
-
-interface UserData {
-  firstName: string;
-  lastName: string;
-  teamCode: string;
-  teamName: string;
-  classroom: string;
-}
+import type { PhotoboothUserData as UserData } from "@/interfaces/photobooth";
 
 export default function PhotoSelection() {
   const router = useRouter();

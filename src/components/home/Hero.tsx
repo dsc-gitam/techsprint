@@ -35,7 +35,19 @@ export default function Hero() {
         e.preventDefault();
 
         if (user) {
-            router.push('/dashboard');
+            if (userProgress == null || userProgress === Progress.noApplication) {
+                router.push('/register');
+            } else if (userProgress === Progress.paymentPending) {
+                //TODO: Payment flow disabled - redirect to confirmation
+                window.location.href = "/confirmation";
+                return;
+            }
+            else if (userProgress === Progress.incompleteRegistration) {
+                window.location.href = "/confirmation";
+                return;
+            } else {
+                router.push('/dashboard');
+            }
             return;
         }
 

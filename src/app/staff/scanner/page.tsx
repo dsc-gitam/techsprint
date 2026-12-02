@@ -29,18 +29,7 @@ import {
 import { Html5QrcodeScanner } from "html5-qrcode";
 
 type ActionType = "check-in" | "check-out" | "swag" | "photobooth" | "lunch" | "dinner";
-
-interface ScannedUser {
-  uid: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  university: string;
-  displayPicture: string;
-  teamCode: string;
-  teamName: string;
-  payment_status: string;
-}
+import type { ScannedUser } from "@/interfaces/staff";
 
 export default function Scanner() {
   const user = useAuthContext();

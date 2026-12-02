@@ -1,6 +1,6 @@
 import React from "react";
 import { onAuthStateChanged, getAuth, User } from "firebase/auth";
-import Loader from "@/components/LoadingAnimation/page";
+import Loader from "@/components/loading-animation/page";
 import { auth } from "@/lib/firebase";
 
 export const AuthContext = React.createContext<User | null>(null);

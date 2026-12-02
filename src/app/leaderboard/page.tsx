@@ -3,24 +3,7 @@ import { db } from "@/lib/firebase";
 import { collection, getDocs, onSnapshot, doc } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { EmojiEvents, FilterList, VisibilityOff } from "@mui/icons-material";
-
-interface TeamScore {
-  teamCode: string;
-  teamName: string;
-  classroom: string;
-  milestone1: number;
-  milestone2: number;
-  milestone3: number;
-  milestone4: number;
-  milestone5: number;
-  milestone6: number;
-  milestone7: number;
-  milestone8: number;
-  milestone9: number;
-  milestone10: number;
-  totalScore: number;
-  rank: number;
-}
+import type { TeamScore } from "@/interfaces/leaderboard";
 
 export default function Leaderboard() {
   const [teams, setTeams] = useState<TeamScore[]>([]);

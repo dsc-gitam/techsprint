@@ -18,24 +18,7 @@ import { PeopleOutline, QrCode2, CheckCircle, Close } from "@mui/icons-material"
 import Image from "next/image";
 import classrooms from "@/data/classrooms.json";
 import { arrayUnion } from "firebase/firestore";
-
-interface Participant {
-  uid: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  university: string;
-  gender: string;
-  displayPicture: string;
-  payment_status: string;
-}
-
-interface Team {
-  teamCode: string;
-  teamName: string;
-  leaderId: string;
-  memberIds: string[];
-}
+import type { AdminTeam as Team, Participant } from "@/interfaces/admin";
 
 export default function AdminTeams() {
   const user = useAuthContext();

@@ -3,18 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import { db } from "@/lib/firebase";
 import { collection, query, where, onSnapshot, doc, updateDoc, serverTimestamp, orderBy } from "firebase/firestore";
 import { Print, CheckCircle, Error as ErrorIcon, Wifi, WifiOff, VolumeUp } from "@mui/icons-material";
-
-interface PrintJob {
-  id: string;
-  userId: string;
-  userName: string;
-  teamName: string;
-  classroom: string;
-  photoUrl: string;
-  status: string;
-  createdAt: any;
-  printedAt?: any;
-}
+import type { PrintJob } from "@/interfaces/printer";
 
 export default function PrinterClient() {
   const [connected, setConnected] = useState(false);

@@ -1,17 +1,17 @@
 "use client";
 import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
+import Hero from '@/components/home/Hero';
+import About from '@/components/home/About';
 // import Timeline from '@/components/Timeline';
 import Marquee from 'react-fast-marquee';
 import dynamic from "next/dynamic";
-import Gallery from '@/components/Gallery';
-import Partners from '@/components/Partners';
+import Gallery from '@/components/home/Gallery';
+import Partners from '@/components/home/Partners';
 import Links from '@/components/Links';
 import { MARQUEE_LOGOS, LOGO_GAP } from '@/utils/marquee_logos';
-import Timeline from '@/components/Timeline';
+import Timeline from '@/components/home/Timeline';
 
-const Countdown = dynamic(() => import("@/components/Countdown"), {
+const Countdown = dynamic(() => import("@/components/countdown"), {
     ssr: false,
 });
 
