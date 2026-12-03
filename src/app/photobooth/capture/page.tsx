@@ -18,6 +18,8 @@ export default function StaffPhotoCapture() {
   const [isStaff, setIsStaff] = useState(false);
   const [userData, setUserData] = useState<UserData | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
+  const [cameras, setCameras] = useState<MediaDeviceInfo[]>([]);
+  const [selectedCameraId, setSelectedCameraId] = useState<string>("");
   const [photos, setPhotos] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
   
@@ -74,21 +76,37 @@ export default function StaffPhotoCapture() {
     });
   };
 
-  const startCamera = async () => {
+  const startCamera = async (deviceId?: string) => {
     try {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+      }
+      const videoConstraints: MediaTrackConstraints = {
+        width: { ideal: 4000 },
+        height: { ideal: 3000 },
+        aspectRatio: { ideal: 4 / 3 },
+        ...(typeof deviceId === "string" && deviceId
+          ? { deviceId: { exact: deviceId } }
+          : { facingMode: "environment" }),
+      };
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: "environment",
-          width: { ideal: 4000 },
-          height: { ideal: 3000 },
-          aspectRatio: { ideal: 4/3 },
-        },
+        video: videoConstraints,
       });
 
+      streamRef.current = stream;
+      setCameraActive(true);
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        streamRef.current = stream;
-        setCameraActive(true);
+        videoRef.current.play().catch(() => {});
+      }
+
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const videoInputs = devices.filter((d) => d.kind === "videoinput");
+      setCameras(videoInputs);
+      if (!deviceId && videoInputs.length > 0) {
+        const activeTrack = stream.getVideoTracks()[0];
+        const activeId = activeTrack?.getSettings()?.deviceId || videoInputs[0].deviceId;
+        setSelectedCameraId(activeId);
       }
     } catch (error) {
       console.error("Camera error:", error);
@@ -110,6 +128,13 @@ export default function StaffPhotoCapture() {
       }
     }
   };
+
+  useEffect(() => {
+    if (cameraActive && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [cameraActive]);
 
   const stopCamera = () => {
     if (streamRef.current) {
@@ -178,8 +203,8 @@ export default function StaffPhotoCapture() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-white"></div>
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010] text-(--foreground)">
+        <div className="animate-spin rounded-full h-16 w-16 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]"></div>
       </div>
     );
   }
@@ -187,23 +212,23 @@ export default function StaffPhotoCapture() {
   if (!isStaff) return null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900 p-4">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] text-(--foreground) p-4">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={goBack}
-            className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg backdrop-blur-sm transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-(--background) border border-(--io-border) hover:bg-white dark:hover:bg-[#1b1b1b] text-(--foreground) rounded-full transition-colors"
           >
             <ArrowBack />
             Back
           </button>
           
-          <div className="text-center text-white">
-            <h1 className="text-3xl font-bold mb-1">📸 Staff Camera</h1>
+          <div className="text-center text-black dark:text-white">
+            <h1 className="text-3xl font-bold mb-1">Staff Camera</h1>
             <p className="text-lg">
               Taking photos for: {userData?.firstName} {userData?.lastName}
             </p>
-            <p className="text-sm text-white/80">
+            <p className="text-sm text-black/70 dark:text-white/70">
               {userData?.teamName} • {userData?.classroom}
             </p>
           </div>
@@ -212,26 +237,43 @@ export default function StaffPhotoCapture() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
-            <h2 className="text-2xl font-bold text-white mb-4">Camera</h2>
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 border dark:border-2 border-gray-100 dark:border-[#202020]">
+            <h2 className="text-2xl font-bold text-black dark:text-white mb-4">Camera</h2>
 
             {!cameraActive ? (
-              <div className="aspect-video bg-gray-800 rounded-xl flex items-center justify-center mb-4">
+              <div className="aspect-video bg-black/5 dark:bg-[#1b1b1b] rounded-xl flex items-center justify-center mb-4">
                 <button
-                  onClick={startCamera}
-                  className="flex flex-col items-center gap-3 px-8 py-6 bg-pink-500 hover:bg-pink-600 text-white rounded-xl transition-colors"
+                  onClick={() => startCamera()}
+                  className="flex flex-col items-center gap-3 px-8 py-6 bg-[#2563eb] hover:shadow-lg text-white rounded-full transition-all duration-300"
                 >
                   <PhotoCamera style={{ fontSize: "4rem" }} />
                   <span className="text-xl font-bold">Start Camera</span>
                 </button>
               </div>
             ) : (
-              <div className="relative mb-4">
+              <div className="relative mb-4 space-y-3">
+                {cameras.length > 0 && (
+                  <select
+                    value={selectedCameraId}
+                    onChange={(e) => {
+                      const nextId = e.target.value;
+                      setSelectedCameraId(nextId);
+                      startCamera(nextId);
+                    }}
+                    className="w-full px-3.5 py-2 rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#1b1b1b] text-black dark:text-white text-sm"
+                  >
+                    {cameras.map((cam, idx) => (
+                      <option key={cam.deviceId} value={cam.deviceId}>
+                        {cam.label || `Camera ${idx + 1}`}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <video
                   ref={videoRef}
                   autoPlay
                   playsInline
-                  className="w-full aspect-video bg-black rounded-xl"
+                  className="w-full max-w-sm mx-auto aspect-[9.5/14.4] object-cover bg-black rounded-xl"
                 />
               </div>
             )}
@@ -239,7 +281,7 @@ export default function StaffPhotoCapture() {
             {cameraActive && (
               <button
                 onClick={capturePhoto}
-                className="w-full py-4 bg-pink-500 hover:bg-pink-600 text-white rounded-xl font-bold text-lg transition-colors flex items-center justify-center gap-2"
+                className="w-full py-4 bg-[#2563eb] hover:shadow-lg text-white rounded-full font-bold text-lg transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <PhotoCamera />
                 Capture Photo
@@ -249,14 +291,14 @@ export default function StaffPhotoCapture() {
             <canvas ref={canvasRef} className="hidden" />
           </div>
 
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
-            <h2 className="text-2xl font-bold text-white mb-4">
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 border dark:border-2 border-gray-100 dark:border-[#202020]">
+            <h2 className="text-2xl font-bold text-black dark:text-white mb-4">
               Captured ({photos.length})
             </h2>
 
             {photos.length === 0 ? (
-              <div className="aspect-video bg-gray-800/50 rounded-xl flex items-center justify-center">
-                <p className="text-white/60 text-center">
+              <div className="aspect-video bg-black/5 dark:bg-[#1b1b1b] rounded-xl flex items-center justify-center">
+                <p className="text-black/50 dark:text-white/50 text-center">
                   No photos yet<br />
                   <span className="text-sm">Take photos using camera</span>
                 </p>
@@ -269,7 +311,7 @@ export default function StaffPhotoCapture() {
                       <img
                         src={photo}
                         alt={`Photo ${index + 1}`}
-                        className="w-full aspect-square object-cover rounded-lg"
+                        className="w-full aspect-[9.5/14.4] object-cover rounded-lg"
                       />
                       <button
                         onClick={() => deletePhoto(index)}
@@ -287,11 +329,11 @@ export default function StaffPhotoCapture() {
                 <button
                   onClick={uploadAndContinue}
                   disabled={uploading}
-                  className="w-full py-4 bg-green-500 hover:bg-green-600 disabled:bg-gray-500 text-white rounded-xl font-bold text-lg transition-colors flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-[#2563eb] hover:shadow-lg disabled:bg-gray-400 disabled:hover:shadow-none text-white rounded-full font-bold text-lg transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   {uploading ? (
                     <>
-                      <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-white"></div>
+                      <div className="animate-spin rounded-full h-6 w-6 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]"></div>
                       Uploading...
                     </>
                   ) : (

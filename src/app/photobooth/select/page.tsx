@@ -147,10 +147,10 @@ export default function PhotoSelection() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900">
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010] text-(--foreground)">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-white"></div>
-          <p className="text-white text-lg">Loading photos...</p>
+          <div className="animate-spin rounded-full h-16 w-16 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]"></div>
+          <p className="text-black dark:text-white text-lg">Loading photos...</p>
         </div>
       </div>
     );
@@ -158,14 +158,14 @@ export default function PhotoSelection() {
 
   if (alreadyPrinted) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900 p-4">
-        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 max-w-md w-full text-center">
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010] text-(--foreground) p-4">
+        <div className="bg-white dark:bg-[#141414] rounded-3xl p-8 border dark:border-2 border-gray-100 dark:border-[#202020] max-w-md w-full text-center">
           <div className="mb-6">
-            <div className="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-20 h-20 bg-black/5 dark:bg-[#1b1b1b] rounded-full flex items-center justify-center mx-auto mb-4">
               <Print style={{ fontSize: "3rem", color: "white" }} />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">Already Printed!</h1>
-            <p className="text-white/80 text-lg">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-black dark:text-white mb-2">Already Printed!</h1>
+            <p className="text-black/70 dark:text-white/70 text-lg">
               {userData?.firstName}, you've already printed your photo.
               <br />
               Each person can only print once.
@@ -173,7 +173,7 @@ export default function PhotoSelection() {
           </div>
           <button
             onClick={goBackToScanner}
-            className="w-full py-4 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-bold text-lg transition-colors"
+            className="w-full py-4 bg-[#2563eb] hover:shadow-lg text-white rounded-full font-bold text-lg transition-all duration-300"
           >
             Back to Scanner
           </button>
@@ -184,14 +184,14 @@ export default function PhotoSelection() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900 p-4">
-        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 max-w-md w-full text-center">
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010] text-(--foreground) p-4">
+        <div className="bg-white dark:bg-[#141414] rounded-3xl p-8 border dark:border-2 border-gray-100 dark:border-[#202020] max-w-md w-full text-center">
           <div className="mb-6">
-            <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-20 h-20 bg-black/5 dark:bg-[#1b1b1b] rounded-full flex items-center justify-center mx-auto mb-4">
               <Check style={{ fontSize: "3rem", color: "white" }} />
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">Photo Submitted!</h1>
-            <p className="text-white/80 text-lg">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-black dark:text-white mb-2">Photo Submitted!</h1>
+            <p className="text-black/70 dark:text-white/70 text-lg">
               Your photo has been sent to the printer.
               <br />
               Please collect your print at the printer station.
@@ -199,7 +199,7 @@ export default function PhotoSelection() {
           </div>
           <button
             onClick={goBackToScanner}
-            className="w-full py-4 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-bold text-lg transition-colors"
+            className="w-full py-4 bg-[#2563eb] hover:shadow-lg text-white rounded-full font-bold text-lg transition-all duration-300"
           >
             Back to Scanner
           </button>
@@ -209,22 +209,22 @@ export default function PhotoSelection() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900 p-4">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] text-(--foreground) p-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">📸 Select Your Photo</h1>
-          <p className="text-xl text-white/90">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-black dark:text-white mb-2">Select Your Photo</h1>
+          <p className="text-xl text-black/70 dark:text-white/70">
             Hi {userData?.firstName}! Choose your favorite photo to print
           </p>
-          <p className="text-sm text-white/70 mt-1">
+          <p className="text-sm text-black/60 dark:text-white/60 mt-1">
             {userData?.teamName} • {userData?.classroom}
           </p>
         </div>
 
         {photos.length === 0 ? (
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 text-center">
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-8 border dark:border-2 border-gray-100 dark:border-[#202020] text-center">
             <PhotoLibrary style={{ fontSize: "4rem", color: "white" }} />
-            <p className="text-white text-xl mt-4">No photos available</p>
+            <p className="text-black dark:text-white text-xl mt-4">No photos available</p>
           </div>
         ) : (
           <div>
@@ -233,11 +233,7 @@ export default function PhotoSelection() {
                 <button
                   key={index}
                   onClick={() => setSelectedPhoto(photo)}
-                  className={`relative aspect-square rounded-xl overflow-hidden border-4 transition-all transform hover:scale-105 ${
-                    selectedPhoto === photo
-                      ? "border-green-400 shadow-lg shadow-green-500/50"
-                      : "border-white/20 hover:border-white/40"
-                  }`}
+                  className={`relative aspect-square rounded-xl overflow-hidden border-4 transition-all transform hover:scale-105 ${ selectedPhoto === photo ? "border-green-400 shadow-lg shadow-green-500/50" : "border-white/20 hover:border-white/40" }`}
                 >
                   <img
                     src={photo}
@@ -245,7 +241,7 @@ export default function PhotoSelection() {
                     className="w-full h-full object-cover"
                   />
                   {selectedPhoto === photo && (
-                    <div className="absolute inset-0 bg-green-500/20 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-black/5 dark:bg-[#1b1b1b] flex items-center justify-center">
                       <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center">
                         <Check style={{ fontSize: "2rem", color: "white" }} />
                       </div>
@@ -261,11 +257,11 @@ export default function PhotoSelection() {
             <button
               onClick={handleSelectPhoto}
               disabled={!selectedPhoto || submitting}
-              className="w-full py-6 bg-green-500 hover:bg-green-600 disabled:bg-gray-500 text-white rounded-2xl font-bold text-2xl transition-colors flex items-center justify-center gap-3"
+              className="w-full py-6 bg-[#2563eb] hover:shadow-lg disabled:bg-gray-400 disabled:hover:shadow-none text-white rounded-full font-bold text-2xl transition-all duration-300 flex items-center justify-center gap-3"
             >
               {submitting ? (
                 <>
-                  <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-white"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]"></div>
                   Submitting...
                 </>
               ) : (
@@ -277,7 +273,7 @@ export default function PhotoSelection() {
             </button>
 
             {!selectedPhoto && (
-              <p className="text-center text-white/70 mt-4 text-sm">
+              <p className="text-center text-black/60 dark:text-white/60 mt-4 text-sm">
                 ☝️ Tap a photo to select it, then click Print
               </p>
             )}

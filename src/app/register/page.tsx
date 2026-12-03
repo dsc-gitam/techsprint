@@ -45,12 +45,7 @@ const MyForm: React.FC = () => {
         setPopUp(false);
       }
       if (response === Progress.paymentPending) {
-        //TODO: Payment flow disabled - redirect to confirmation
-        window.location.href = "/confirmation";
-        return;
-      }
-      if (response === Progress.incompleteRegistration) {
-        window.location.href = "/confirmation";
+        window.location.href = "/profile";
         return;
       }
       if (response === Progress.notYetTeamMember) {
@@ -172,7 +167,7 @@ const MyForm: React.FC = () => {
 
         teamInfo = {
           teamName: teamName,
-          isTeamMember: 1,
+          role: "leader",
           referralCode: generatedCode,
         };
       } catch (error) {
@@ -183,50 +178,50 @@ const MyForm: React.FC = () => {
       }
     } else {
       if (!referralCode) {
-        alert("Referral code is required");
-        setLoadingState(false);
-        return;
-      }
-      try {
-        const teamsRef = collection(db, "teams");
-        const teamSnapshot = await getDoc(doc(teamsRef, referralCode));
+        alert("Make sure to join a team later.");
+      } else {
+        try {
+          const teamsRef = collection(db, "teams");
+          const teamSnapshot = await getDoc(doc(teamsRef, referralCode));
 
-        if (!teamSnapshot.exists()) {
-          alert("Invalid referral code. Please check and try again.");
+          if (!teamSnapshot.exists()) {
+            alert("Invalid referral code. Please check and try again.");
+            setLoadingState(false);
+            return;
+          }
+
+          const teamData = teamSnapshot.data();
+
+          // Check if team is full (max 5 members)
+          if (teamData.participants && teamData.participants.length >= 5) {
+            alert("This team is full (maximum 5 members). Please use a different referral code.");
+            setLoadingState(false);
+            return;
+          }
+
+          // Check if user is already in this team
+          if (teamData.participants && teamData.participants.includes(user.uid)) {
+            alert("You are already in this team!");
+            setLoadingState(false);
+            return;
+          }
+
+          // Add user to team
+          batch.update(doc(db, "teams", referralCode), {
+            participants: arrayUnion(user.uid),
+          });
+
+          teamInfo = {
+            teamName: teamData.teamName,
+            role: "member",
+            referralCode: teamData.referralCode || referralCode.toUpperCase(),
+          };
+        } catch (error) {
+          console.error("Error validating referral code:", error);
+          alert("Failed to join team. Please try again.");
           setLoadingState(false);
           return;
         }
-
-        const teamData = teamSnapshot.data();
-
-        // Check if team is full (max 5 members)
-        if (teamData.participants && teamData.participants.length >= 5) {
-          alert("This team is full (maximum 5 members). Please use a different referral code.");
-          setLoadingState(false);
-          return;
-        }
-
-        // Check if user is already in this team
-        if (teamData.participants && teamData.participants.includes(user.uid)) {
-          alert("You are already in this team!");
-          setLoadingState(false);
-          return;
-        }
-
-        // Add user to team
-        batch.update(doc(db, "teams", referralCode), {
-          participants: arrayUnion(user.uid),
-        });
-
-        teamInfo = {
-          teamName: teamData.teamName,
-          referralCode: teamData.referralCode || referralCode.toUpperCase(),
-        };
-      } catch (error) {
-        console.error("Error validating referral code:", error);
-        alert("Failed to join team. Please try again.");
-        setLoadingState(false);
-        return;
       }
     }
 
@@ -234,7 +229,7 @@ const MyForm: React.FC = () => {
     batchAddData("registrations", user.uid, batch, {
       ...formState,
       displayPicture: user?.photoURL ?? "",
-      role: isTeamLead ? "leader" : teamInfo ? "member" : "",
+      role: teamInfo?.role || "applicant",
       teamCode: teamInfo?.referralCode || "",
       teamName: teamInfo?.teamName || "",
       coc: 1,
@@ -252,7 +247,7 @@ const MyForm: React.FC = () => {
     }
 
     // Redirect to dashboard
-    window.location.href = "/dashboard";
+    window.location.href = "/profile";
   };
 
   useEffect(() => {
@@ -271,8 +266,8 @@ const MyForm: React.FC = () => {
 
   return (
     <div className="flex flex-col justify-center items-center md:py-15 md:px-[unset] bg-white dark:bg-[#0a0a0a] min-h-screen">
-      <div className="flex flex-col justify-center items-center md:rounded-xl md:border-[1.5px] border-gray-500 dark:border-gray-700 md:w-4/5 bg-white dark:bg-[#141414]">
-        <div className="w-full md:rounded-t-xl bg-gray-200 dark:bg-gray-800 flex flex-col md:flex-row p-5 pt-8 pb-0 border-gray-500 dark:border-gray-700 border-b-[1.5px]">
+      <div className="flex flex-col justify-center items-center md:rounded-xl md:border-[1.5px] border-gray-500 dark:border-neutral-100/10 md:w-4/5 bg-white dark:bg-[#141414]">
+        <div className="w-full md:rounded-t-xl bg-gray-200 dark:bg-neutral-800/50 flex flex-col md:flex-row p-5 pt-8 pb-0 border-gray-500 dark:border-neutral-100/10 border-b-[1.5px]">
           <div className="md:grow md:pt-7.5 md:pl-10 pt-5 pb-10 md:pb-[unset]">
             <h1 className="text-3xl font-medium text-gray-900 dark:text-white">Register for TechSprint 2027</h1>
 
@@ -502,7 +497,7 @@ const MyForm: React.FC = () => {
                     </div>
 
                     {/* Team Registration Section */}
-                    <div className="mt-6 p-4 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800">
+                    <div className="mt-6 p-6 rounded-lg bg-gray-50 dark:bg-neutral-800">
                       <p className="font-bold text-lg text-gray-900 dark:text-white mb-3">Team Registration</p>
                       <p className="font-medium text-gray-900 dark:text-white mb-2">Are you a team lead?</p>
                       <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
@@ -585,7 +580,7 @@ const MyForm: React.FC = () => {
                       type="submit"
                       className="py-2 px-6 text-blue-500 dark:text-blue-400 rounded border-neutral-300 dark:border-gray-600 border text-sm mb-16 mt-8 hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors"
                     >
-                      Next{" "}
+                      Submit{" "}
                       <span>
                         <ArrowForwardIos
                           sx={{
@@ -653,107 +648,7 @@ const MyForm: React.FC = () => {
                           </button>
                         </>
                       )}
-                      {/* PAYMENT POPUP - TEMPORARILY DISABLED 
-              {popUp && (
-                <>
-                  <h2 className="text-2xl font-medium mt-12 dark:text-white">
-                    Confirm your payment
-                  </h2>
-                  <p className="mt-4 max-w-[480px] mx-auto dark:text-gray-300">
-                    We're sold out on tickets. But, its not the end of the
-                    world. We're amazed by your enthuasism, and we added more
-                    tickets. Here's what your Rs. 200 ticket will unlock for
-                    you:
-                  </p>
-                  <ul className="text-start list-disc list-inside my-4 dark:text-gray-300">
-                    <li>Access to the 24 hour hackathon</li>
-                    <li>Chance to win upto 9K cash prize pool</li>
-                    <li>2 rounds of yummy itenary</li>
-                    <li>Swags and goodies</li>
-                    <li>Networking with industry experts</li>
-                    <li>Certificate of participation</li>
-                  </ul>
-                  <button
-                    onClick={async () => {
-                      const createOrderId = async () => {
-                        try {
-                          console.log(user?.uid);
-                          const response = await fetch(
-                            "https://us-central1-techsprint-gitam.cloudfunctions.net/createOrder",
-                            {
-                              method: "POST",
-                              headers: {
-                                "Content-Type": "application/json",
-                              },
-                              body: JSON.stringify({
-                                userId: user?.uid,
-                                amount: 25000,
-                              }),
-                            }
-                          );
 
-                          if (!response.ok) {
-                            throw new Error("Network response was not ok");
-                          }
-                          const data = await response.json();
-                          console.log(data);
-                          return data["id"];
-                        } catch (error) {
-                          console.error(
-                            "There was a problem with your fetch operation:",
-                            error
-                          );
-                        }
-                      };
-                      try {
-                        const createOrderIdValue = await createOrderId();
-                        console.log(createOrderIdValue);
-                        const options = {
-                          key: "rzp_live_4GKxrZC526axav",
-                          amount: 25000,
-                          currency: "INR",
-                          name: "TechSprint 2027 Visakhapatnam",
-                          description: "Your ticket receipt for TechSprint 2027 Visakhapatnam",
-                          order_id: createOrderIdValue,
-                          handler: function (response: any) {
-                            router.push("/processing-ticket");
-                          },
-                          prefill: {
-                            name: auth.currentUser?.displayName,
-                            email: auth.currentUser?.email,
-                          },
-                          theme: {
-                            color: "#3399cc",
-                          },
-                          retry: {
-                            enabled: false,
-                          },
-                          timeout: 300,
-                        };
-                        if (typeof window !== undefined) {
-                          const paymentObject = new (window as any).Razorpay(
-                            options
-                          );
-                          paymentObject.on(
-                            "payment.failed",
-                            function (response: any) {
-                              router.push("/processing-ticket");
-                              paymentObject.close();
-                            }
-                          );
-                          paymentObject.open();
-                        }
-                      } catch (error) {
-                        console.log(error);
-                      }
-                    }}
-                    className="border-[1.5px] px-8 py-2 rounded-full border-gray-500 dark:border-gray-700 bg-blue-500 dark:bg-blue-600 text-white hover:bg-blue-600 dark:hover:bg-blue-700 transition-colors disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:text-gray-300 dark:disabled:text-gray-600 disabled:border-0"
-                  >
-                    Pay ₹250
-                  </button>
-                </>
-              )}
-              */}
                     </div>
                   </div>
                 )}

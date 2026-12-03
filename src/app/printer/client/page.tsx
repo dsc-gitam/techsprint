@@ -307,32 +307,32 @@ export default function PrinterClient() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900 p-8">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] text-(--foreground) p-8">
       <div className="max-w-7xl mx-auto">
-        <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20 mb-8">
+        <div className="bg-white dark:bg-[#141414] rounded-3xl p-8 border dark:border-2 border-gray-100 dark:border-[#202020] mb-8">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
               <div className={`w-4 h-4 rounded-full ${connected ? "bg-green-400 animate-pulse" : "bg-red-400"}`}></div>
               <div>
-                <h1 className="text-3xl font-bold text-white">🖨️ Printer Client</h1>
-                <p className="text-white/70 text-sm">{printerName}</p>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-black dark:text-white">Printer Client</h1>
+                <p className="text-black/60 dark:text-white/60 text-sm">{printerName}</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-6 text-white">
+            <div className="flex items-center gap-6 text-black dark:text-white">
               <div className="text-center">
                 {connected ? (
                   <div className="flex items-center gap-2">
-                    <Wifi className="text-green-400" />
-                    <span className="text-green-400 font-bold">Connected</span>
+                    <Wifi className="text-green-600 dark:text-green-400" />
+                    <span className="text-green-600 dark:text-green-400 font-bold">Connected</span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <WifiOff className="text-red-400" />
-                    <span className="text-red-400 font-bold">Disconnected</span>
+                    <WifiOff className="text-red-600 dark:text-red-400" />
+                    <span className="text-red-600 dark:text-red-400 font-bold">Disconnected</span>
                   </div>
                 )}
-                <p className="text-xs text-white/60 mt-1">
+                <p className="text-xs text-black/50 dark:text-white/50 mt-1">
                   Last heartbeat: {lastHeartbeat.toLocaleTimeString()}
                 </p>
               </div>
@@ -340,74 +340,74 @@ export default function PrinterClient() {
           </div>
 
           {/* Printer Selection Instructions */}
-          <div className="bg-white/5 rounded-xl p-4">
-            <label className="block text-sm font-medium text-white mb-2">
+          <div className="bg-black/5 dark:bg-[#1b1b1b] rounded-xl p-4">
+            <label className="block text-sm font-medium text-black dark:text-white mb-2">
               📌 Active Printer Configuration
             </label>
             <select
               value={selectedPrinterName}
               onChange={(e) => setSelectedPrinterName(e.target.value)}
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 bg-white dark:bg-[#1b1b1b] border border-black/10 dark:border-white/15 rounded-xl text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563eb]"
             >
-              <option value="" className="bg-gray-800">System Default</option>
+              <option value="" className="bg-black/5 dark:bg-[#1b1b1b]">System Default</option>
               {availablePrinters.map((printer) => (
-                <option key={printer} value={printer} className="bg-gray-800">
+                <option key={printer} value={printer} className="bg-black/5 dark:bg-[#1b1b1b]">
                   {printer}
                 </option>
               ))}
             </select>
             {selectedPrinterName && (
-              <div className="mt-3 bg-blue-500/20 border border-blue-500/30 rounded-lg p-3">
-                <p className="text-sm text-blue-200 font-medium">
-                  ⚠️ When the print dialog opens, select: <span className="font-bold">{selectedPrinterName}</span>
+              <div className="mt-3 bg-black/5 dark:bg-[#1b1b1b] rounded-lg p-3">
+                <p className="text-sm text-black/70 dark:text-white/70 font-medium">
+                  When the print dialog opens, select: <span className="font-bold">{selectedPrinterName}</span>
                 </p>
               </div>
             )}
-            <p className="text-xs text-white/60 mt-2">
+            <p className="text-xs text-black/50 dark:text-white/50 mt-2">
               💡 The print dialog will open automatically for each job. Select your WiFi printer in the dialog.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 text-center">
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 border dark:border-2 border-gray-100 dark:border-[#202020] text-center">
             <Print style={{ fontSize: "3rem", color: "white" }} />
-            <p className="text-4xl font-bold text-white mt-4">{stats.totalPrints}</p>
-            <p className="text-white/70 mt-1">Total Prints</p>
+            <p className="text-4xl font-bold text-black dark:text-white mt-4">{stats.totalPrints}</p>
+            <p className="text-black/60 dark:text-white/60 mt-1">Total Prints</p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 text-center">
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 border dark:border-2 border-gray-100 dark:border-[#202020] text-center">
             <CheckCircle style={{ fontSize: "3rem", color: "#4ade80" }} />
-            <p className="text-4xl font-bold text-green-400 mt-4">{stats.successfulPrints}</p>
-            <p className="text-white/70 mt-1">Successful</p>
+            <p className="text-4xl font-bold text-green-600 dark:text-green-400 mt-4">{stats.successfulPrints}</p>
+            <p className="text-black/60 dark:text-white/60 mt-1">Successful</p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 text-center">
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 border dark:border-2 border-gray-100 dark:border-[#202020] text-center">
             <ErrorIcon style={{ fontSize: "3rem", color: "#f87171" }} />
-            <p className="text-4xl font-bold text-red-400 mt-4">{stats.failedPrints}</p>
-            <p className="text-white/70 mt-1">Failed</p>
+            <p className="text-4xl font-bold text-red-600 dark:text-red-400 mt-4">{stats.failedPrints}</p>
+            <p className="text-black/60 dark:text-white/60 mt-1">Failed</p>
           </div>
         </div>
 
         {currentJob && (
-          <div className="bg-yellow-500/20 backdrop-blur-lg rounded-2xl p-6 border border-yellow-500/30 mb-8">
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 border dark:border-2 border-gray-100 dark:border-[#202020] mb-8">
             <div className="flex items-center gap-4">
-              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]"></div>
               <div className="flex-1">
-                <h2 className="text-2xl font-bold text-white mb-1">Currently Printing...</h2>
-                <p className="text-white/90 text-lg">{currentJob.userName}</p>
-                <p className="text-white/70 text-sm">{currentJob.teamName} • {currentJob.classroom}</p>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-1">Currently Printing...</h2>
+                <p className="text-black/70 dark:text-white/70 text-lg">{currentJob.userName}</p>
+                <p className="text-black/60 dark:text-white/60 text-sm">{currentJob.teamName} • {currentJob.classroom}</p>
               </div>
-              <VolumeUp className="text-white" style={{ fontSize: "2rem" }} />
+              <VolumeUp className="text-black dark:text-white" style={{ fontSize: "2rem" }} />
             </div>
           </div>
         )}
 
-        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
-          <h2 className="text-2xl font-bold text-white mb-4">Recent Prints</h2>
+        <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 border dark:border-2 border-gray-100 dark:border-[#202020]">
+          <h2 className="text-2xl font-bold text-black dark:text-white mb-4">Recent Prints</h2>
 
           {recentJobs.length === 0 ? (
-            <div className="text-center py-12 text-white/60">
+            <div className="text-center py-12 text-black/50 dark:text-white/50">
               <Print style={{ fontSize: "4rem", opacity: 0.3 }} />
               <p className="mt-4">Waiting for print jobs...</p>
             </div>
@@ -416,16 +416,16 @@ export default function PrinterClient() {
               {recentJobs.map((job) => (
                 <div
                   key={job.id}
-                  className="bg-white/5 rounded-xl p-4 flex items-center gap-4"
+                  className="bg-black/5 dark:bg-[#1b1b1b] rounded-xl p-4 flex items-center gap-4"
                 >
                   {job.status === "completed" ? (
-                    <CheckCircle className="text-green-400" />
+                    <CheckCircle className="text-green-600 dark:text-green-400" />
                   ) : (
-                    <ErrorIcon className="text-red-400" />
+                    <ErrorIcon className="text-red-600 dark:text-red-400" />
                   )}
                   <div className="flex-1">
-                    <p className="text-white font-bold">{job.userName}</p>
-                    <p className="text-white/70 text-sm">{job.teamName}</p>
+                    <p className="text-black dark:text-white font-bold">{job.userName}</p>
+                    <p className="text-black/60 dark:text-white/60 text-sm">{job.teamName}</p>
                   </div>
                   <div className="text-right">
                     <p className={`font-bold ${job.status === "completed" ? "text-green-400" : "text-red-400"}`}>
