@@ -132,57 +132,57 @@ export default function Page() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0a0a]">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010]">
+        <div className="animate-spin rounded-full h-12 w-12 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0a0a0a] py-8 px-4">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] py-8 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <EmojiEvents className="text-blue-500" fontSize="large" />
+            <EmojiEvents className="text-[#2563eb]" fontSize="large" />
             <div>
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400 uppercase">
+              <p className="text-sm font-medium text-black/60 dark:text-white/60 uppercase">
                 {data?.title.split(": ")[0]}
               </p>
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-black dark:text-white">
                 {data?.title.split(": ")[1]}
               </h1>
             </div>
           </div>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-black/60 dark:text-white/60">
             Judge team submissions using the rubric below
           </p>
         </div>
 
         {/* Rubric Reference Card */}
-        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-6 border border-blue-200 dark:border-blue-800 mb-8">
-          <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
-            📋 Judging Rubric (Each criterion: 0-5 points)
+        <div className="bg-black/5 dark:bg-[#1b1b1b] rounded-3xl p-6 md:p-8 border border-transparent dark:border-transparent mb-8">
+          <h2 className="text-lg font-bold text-black dark:text-white mb-4">
+            Judging Rubric (Each criterion: 0-5 points)
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {rubrics.map((rubric, index) => (
-              <div key={rubric.id} className="bg-white dark:bg-[#0a0a0a] rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
+              <div key={rubric.id} className="bg-white dark:bg-[#1b1b1b] rounded-xl p-4 border border-transparent dark:border-blue-700">
+                <h3 className="font-semibold text-black dark:text-white mb-1">
                   {index + 1}. {rubric.name}
                 </h3>
-                <p className="text-xs text-gray-600 dark:text-gray-400">
+                <p className="text-xs text-black/60 dark:text-white/60">
                   {rubric.description}
                 </p>
               </div>
             ))}
           </div>
           {data?.id === "milestone_ten" && (
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
+            <p className="text-sm text-black/60 dark:text-white/60 mt-4">
               ⏱️ <strong>Time Bonus/Penalty:</strong> -5 points if submitted &gt;1 hour early, +5 points if submitted &gt;30 min late
             </p>
           )}
           {data?.id !== "milestone_ten" && (
-            <p className="text-sm text-blue-600 dark:text-blue-400 mt-4">
+            <p className="text-sm text-[#2563eb] dark:text-blue-400 mt-4">
               ℹ️ <strong>Manual Grading:</strong> This milestone is graded manually without submission requirements
             </p>
           )}
@@ -191,8 +191,8 @@ export default function Page() {
         {/* Submissions List */}
         <div className="space-y-6">
           {userResponses.length === 0 ? (
-            <div className="text-center py-12 bg-gray-50 dark:bg-[#141414] rounded-xl border border-gray-200 dark:border-gray-700">
-              <p className="text-gray-500 dark:text-gray-400">No submissions yet for this milestone</p>
+            <div className="text-center py-12 bg-white dark:bg-[#141414] rounded-xl border border-gray-100 dark:border-[#202020]">
+              <p className="text-black/50 dark:text-white/60">No submissions yet for this milestone</p>
             </div>
           ) : (
             userResponses.map((uR, idx) => {
@@ -202,14 +202,14 @@ export default function Page() {
               return (
                 <div
                   key={idx}
-                  className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700"
+                  className="bg-white dark:bg-[#141414] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-[#202020]"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                      <h3 className="text-xl font-bold text-black dark:text-white">
                         {uR.teamName}
                       </h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <p className="text-sm text-black/60 dark:text-white/60">
                         {uR.teamCode} • {uR.allotedClassrooms || "No classroom"}
                       </p>
                     </div>
@@ -218,20 +218,20 @@ export default function Page() {
                         href={uR[`${data?.id}_link`]}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 bg-[#2563eb] text-white rounded-full hover:shadow-lg transition-colors"
                       >
                         <VisibilityOutlined fontSize="small" />
                         View Submission
                       </a>
                     ) : (
-                      <div className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg">
+                      <div className="px-4 py-2 bg-black/5 dark:bg-[#1b1b1b] text-black/60 dark:text-white/60 rounded-xl">
                         Manual Grading
                       </div>
                     )}
                   </div>
 
                   {hasJudged ? (
-                    <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
+                    <div className="bg-green-50 dark:bg-green-900/20 rounded-xl p-4 border border-green-200 dark:border-green-800">
                       <div className="flex items-center gap-2 mb-3">
                         <CheckCircle className="text-green-600 dark:text-green-400" />
                         <p className="font-semibold text-green-800 dark:text-green-200">
@@ -241,23 +241,23 @@ export default function Page() {
                       <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
                         {rubrics.map((rubric, index) => (
                           <div key={rubric.id} className="text-center">
-                            <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">
+                            <p className="text-xs text-black/60 dark:text-white/60 mb-1">
                               {rubric.name.split(" ")[0]}
                             </p>
-                            <p className="text-lg font-bold text-gray-900 dark:text-white">
+                            <p className="text-lg font-bold text-black dark:text-white">
                               {judgeScores[index]}/5
                             </p>
                           </div>
                         ))}
                         <div className="text-center">
-                          <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Time</p>
-                          <p className={`text-lg font-bold ${judgeScores[5] === 0 ? 'text-gray-900 dark:text-white' : judgeScores[5] > 0 ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                          <p className="text-xs text-black/60 dark:text-white/60 mb-1">Time</p>
+                          <p className={`text-lg font-bold ${judgeScores[5] === 0 ? 'text-black dark:text-white' : judgeScores[5] > 0 ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`}>
                             {judgeScores[5] > 0 ? '+' : ''}{judgeScores[5]}
                           </p>
                         </div>
                       </div>
                       <div className="mt-3 pt-3 border-t border-green-200 dark:border-green-800">
-                        <p className="text-center text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-center text-sm text-black/60 dark:text-white/60">
                           Total Score: <span className="font-bold text-lg text-green-700 dark:text-green-300">
                             {judgeScores.reduce((sum: any, score: any) => sum + score, 0)}
                           </span>
@@ -269,7 +269,7 @@ export default function Page() {
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {rubrics.map((rubric, index) => (
                           <div key={rubric.id}>
-                            <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                            <label className="block text-sm font-medium text-black dark:text-white mb-2">
                               {index + 1}. {rubric.name}
                             </label>
                             <input
@@ -279,14 +279,14 @@ export default function Page() {
                               max="5"
                               required
                               placeholder="0-5"
-                              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                              className="w-full px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white focus:ring-2 focus:ring-[#2563eb] focus:border-transparent"
                             />
                           </div>
                         ))}
                       </div>
                       <button
                         type="submit"
-                        className="w-full md:w-auto px-8 py-3 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"
+                        className="w-full md:w-auto px-8 py-3 bg-[#2563eb] text-white rounded-full font-medium hover:shadow-lg transition-colors"
                       >
                         Submit Scores
                       </button>

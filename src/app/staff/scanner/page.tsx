@@ -330,8 +330,8 @@ export default function Scanner() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0a0a]">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#1b1b1b]">
+        <div className="animate-spin rounded-full h-16 w-16 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]"></div>
       </div>
     );
   }
@@ -341,15 +341,15 @@ export default function Scanner() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0a0a0a] py-4 md:py-8 px-2 md:px-4">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] py-4 md:py-8 px-2 md:px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-6 md:mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <QrCodeScanner className="text-blue-500" fontSize="large" />
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">QR Scanner</h1>
+            <QrCodeScanner className="text-[#2563eb]" fontSize="large" />
+            <h1 className="text-2xl md:text-3xl font-bold text-black dark:text-white">QR Scanner</h1>
           </div>
-          <p className="text-sm md:text-base text-gray-600 dark:text-gray-400">
+          <p className="text-sm md:text-base text-black/60 dark:text-white/60">
             Scan participant QR codes for check-in, swag delivery, and more
           </p>
         </div>
@@ -358,16 +358,16 @@ export default function Scanner() {
           {/* Left Side - Scanner */}
           <div>
             {/* Action Selector */}
-            <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-4 md:p-6 border border-gray-200 dark:border-gray-700 mb-4 md:mb-6">
-              <h2 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-3 md:mb-4">Select Action</h2>
+            <div className="bg-white dark:bg-[#141414] rounded-3xl p-4 md:p-6 border border-gray-100 dark:border-[#202020] mb-4 md:mb-6">
+              <h2 className="text-base md:text-lg font-bold text-black dark:text-white mb-3 md:mb-4">Select Action</h2>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
                 {(["check-in", "check-out", "swag", "photobooth", "lunch", "dinner"] as ActionType[]).map((action) => (
                   <button
                     key={action}
                     onClick={() => setSelectedAction(action)}
-                    className={`flex items-center justify-center gap-2 px-2 md:px-4 py-2 md:py-3 rounded-lg text-sm md:text-base font-medium transition-all ${selectedAction === action
+                    className={`flex items-center justify-center gap-2 px-2 md:px-4 py-2 md:py-3 rounded-full text-sm md:text-base font-medium transition-all ${selectedAction === action
                         ? `${getActionColor(action)} text-white border-2`
-                        : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-2 border-transparent hover:border-gray-400"
+                        : "bg-black/5 dark:bg-[#1b1b1b] text-black/70 dark:text-white/70 border-2 border-transparent hover:border-black/20 dark:hover:border-white/20"
                       }`}
                   >
                     {getActionIcon(action)}
@@ -379,33 +379,33 @@ export default function Scanner() {
             </div>
 
             {/* Scanner Section */}
-            <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-4 md:p-6 border border-gray-200 dark:border-gray-700">
-              <h2 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-3 md:mb-4">Scan QR Code</h2>
+            <div className="bg-white dark:bg-[#141414] rounded-3xl p-4 md:p-6 border border-gray-100 dark:border-[#202020]">
+              <h2 className="text-base md:text-lg font-bold text-black dark:text-white mb-3 md:mb-4">Scan QR Code</h2>
 
               {!scanning && !scannedUser && (
                 <div>
                   <button
                     onClick={startScanning}
-                    className={`w-full py-4 ${getActionColor(selectedAction)} text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2 mb-4`}
+                    className={`w-full py-4 ${getActionColor(selectedAction)} text-white rounded-xl font-medium transition-colors flex items-center justify-center gap-2 mb-4`}
                   >
                     <QrCodeScanner />
                     Start Scanning
                   </button>
 
                   {/* Manual Entry */}
-                  <div className="border-t border-gray-300 dark:border-gray-600 pt-4">
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Manual Entry</p>
+                  <div className="border-t border-black/10 dark:border-white/15 pt-4">
+                    <p className="text-sm text-black/60 dark:text-white/60 mb-2">Manual Entry</p>
                     <div className="flex gap-2">
                       <input
                         type="text"
                         value={manualUid}
                         onChange={(e) => setManualUid(e.target.value)}
                         placeholder="Enter User ID"
-                        className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                        className="flex-1 px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white"
                       />
                       <button
                         onClick={handleManualEntry}
-                        className="px-6 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition-colors"
+                        className="px-6 py-2 bg-black dark:bg-white text-white dark:text-black rounded-full hover:shadow-lg transition-all duration-300"
                       >
                         Submit
                       </button>
@@ -419,7 +419,7 @@ export default function Scanner() {
                   <div id="qr-reader" className="w-full mb-4"></div>
                   <button
                     onClick={stopScanning}
-                    className="w-full py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-red-500 text-white rounded-full hover:shadow-lg transition-colors flex items-center justify-center gap-2"
                   >
                     <Close />
                     Stop Scanning
@@ -429,15 +429,15 @@ export default function Scanner() {
 
               {processing && (
                 <div className="text-center py-8">
-                  <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
-                  <p className="text-gray-600 dark:text-gray-400">Processing...</p>
+                  <div className="animate-spin rounded-full h-12 w-12 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb] mx-auto mb-4"></div>
+                  <p className="text-black/60 dark:text-white/60">Processing...</p>
                 </div>
               )}
 
               {scannedUser && (
                 <div className="space-y-4">
                   {/* User Info */}
-                  <div className="bg-white dark:bg-[#0a0a0a] rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                  <div className="bg-white dark:bg-[#1b1b1b] rounded-xl p-4 border border-gray-100 dark:border-[#202020]">
                     <div className="flex items-start gap-4 mb-4">
                       <img
                         src={scannedUser.displayPicture}
@@ -445,27 +445,27 @@ export default function Scanner() {
                         alt={scannedUser.firstName}
                       />
                       <div className="flex-1">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                        <h3 className="text-xl font-bold text-black dark:text-white">
                           {scannedUser.firstName} {scannedUser.lastName}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">{scannedUser.university}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{scannedUser.email}</p>
+                        <p className="text-sm text-black/60 dark:text-white/60">{scannedUser.university}</p>
+                        <p className="text-xs text-black/50 dark:text-white/50 mt-1">{scannedUser.email}</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-sm">
                       <div>
-                        <p className="text-gray-600 dark:text-gray-400">Team</p>
-                        <p className="font-medium text-gray-900 dark:text-white">
+                        <p className="text-black/60 dark:text-white/60">Team</p>
+                        <p className="font-medium text-black dark:text-white">
                           {scannedUser.teamName}
                         </p>
                       </div>
                       <div>
-                        <p className="text-gray-600 dark:text-gray-400">Payment</p>
+                        <p className="text-black/60 dark:text-white/60">Payment</p>
                         <p className={`font-medium ${scannedUser.payment_status === "captured"
-                            ? "text-green-600 dark:text-green-400"
-                            : "text-red-600 dark:text-red-400"
-                          }`}>
+ ? "text-green-600 dark:text-green-400"
+ : "text-red-600 dark:text-red-400"
+ }`}>
                           {scannedUser.payment_status === "captured" ? "✅ Confirmed" : "❌ Pending"}
                         </p>
                       </div>
@@ -476,14 +476,14 @@ export default function Scanner() {
                   <div className="flex gap-3">
                     <button
                       onClick={confirmAction}
-                      className={`flex-1 py-3 ${getActionColor(selectedAction)} text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2`}
+                      className={`flex-1 py-3 ${getActionColor(selectedAction)} text-white rounded-xl font-medium transition-colors flex items-center justify-center gap-2`}
                     >
                       <CheckCircle />
                       Confirm {selectedAction.replace("-", " ").toUpperCase()}
                     </button>
                     <button
                       onClick={() => setScannedUser(null)}
-                      className="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                      className="px-6 py-3 bg-black/5 dark:bg-[#1b1b1b] text-black dark:text-white rounded-full hover:bg-black/10 dark:hover:bg-white/15 transition-colors"
                     >
                       Cancel
                     </button>
@@ -494,30 +494,30 @@ export default function Scanner() {
           </div>
 
           {/* Right Side - Recent Actions */}
-          <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Recent Actions</h2>
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-[#202020]">
+            <h2 className="text-lg font-bold text-black dark:text-white mb-4">Recent Actions</h2>
             <div className="space-y-3 max-h-[700px] overflow-y-auto">
               {recentActions.map((action) => (
                 <div
                   key={action.id}
-                  className="bg-white dark:bg-[#0a0a0a] rounded-lg p-3 border border-gray-200 dark:border-gray-700"
+                  className="bg-white dark:bg-[#1b1b1b] rounded-xl p-3 border border-gray-100 dark:border-[#202020]"
                 >
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-2">
                       {getActionIcon(action.type)}
-                      <span className="font-medium text-gray-900 dark:text-white capitalize">
+                      <span className="font-medium text-black dark:text-white capitalize">
                         {action.type.replace("-", " ")}
                       </span>
                     </div>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-black/50 dark:text-white/60">
                       {action.timestamp?.toDate?.()?.toLocaleString() || "Just now"}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-black/60 dark:text-white/60">
                     User ID: {action.userId}
                   </p>
                   {action.teamCode && (
-                    <p className="text-xs text-gray-500 dark:text-gray-500">
+                    <p className="text-xs text-black/50 dark:text-white/50">
                       Team: {action.teamCode}
                     </p>
                   )}
@@ -525,7 +525,7 @@ export default function Scanner() {
               ))}
 
               {recentActions.length === 0 && (
-                <p className="text-center text-gray-500 dark:text-gray-400 py-8">
+                <p className="text-center text-black/50 dark:text-white/60 py-8">
                   No recent actions
                 </p>
               )}

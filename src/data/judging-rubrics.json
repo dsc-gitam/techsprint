@@ -1,32 +1,62 @@
-[
-  {
-    "id": "innovation",
-    "name": "Innovation & Creativity",
-    "description": "Originality of the idea, unique approach to problem-solving, creative use of technology",
-    "maxScore": 5
-  },
-  {
-    "id": "technical",
-    "name": "Technical Implementation",
-    "description": "Quality of code, system architecture, scalability, use of appropriate technologies",
-    "maxScore": 5
-  },
-  {
-    "id": "impact",
-    "name": "Impact & Feasibility",
-    "description": "Real-world applicability, potential for positive impact, practical implementation possibility",
-    "maxScore": 5
-  },
-  {
-    "id": "presentation",
-    "name": "Presentation Quality",
-    "description": "Clarity of explanation, quality of documentation, visual design, communication skills",
-    "maxScore": 5
-  },
-  {
-    "id": "completion",
-    "name": "Completion & Demo",
-    "description": "Working prototype status, feature completeness, successful demonstration, polish level",
-    "maxScore": 5
-  }
-]
+{
+  "milestone_one": [
+    { "id": "problem_clarity", "name": "Problem Clarity", "description": "Clear definition of the problem and target users", "maxScore": 10, "weight": 0.25 },
+    { "id": "creativity", "name": "Creativity & Originality", "description": "Creative use of technology and unique approach", "maxScore": 10, "weight": 0.25 },
+    { "id": "implementation_feasibility", "name": "Implementation Feasibility", "description": "Practicality of building a working solution in 24 hours", "maxScore": 10, "weight": 0.30 },
+    { "id": "scope_plan", "name": "Research & Execution Plan", "description": "Background research, gap analysis, and team roles", "maxScore": 10, "weight": 0.20 }
+  ],
+  "milestone_two": [
+    { "id": "user_flow", "name": "User Flows & IA", "description": "Logical navigation and complete user journey coverage", "maxScore": 10, "weight": 0.25 },
+    { "id": "visual_design", "name": "Visual Hierarchy & Creativity", "description": "Clean layout, typography, spacing, and creative UI", "maxScore": 10, "weight": 0.30 },
+    { "id": "usability", "name": "Usability & Accessibility", "description": "Intuitive interactions and readable contrast", "maxScore": 10, "weight": 0.25 },
+    { "id": "completeness", "name": "Screen Coverage", "description": "Key screens and edge states designed", "maxScore": 10, "weight": 0.20 }
+  ],
+  "milestone_three": [
+    { "id": "ui_fidelity", "name": "UI Fidelity", "description": "Alignment with wireframes and visual polish", "maxScore": 10, "weight": 0.30 },
+    { "id": "responsiveness", "name": "Responsiveness", "description": "Works cleanly across mobile, tablet, and desktop", "maxScore": 10, "weight": 0.25 },
+    { "id": "interactivity", "name": "Client Interactivity", "description": "Forms, navigation, and state transitions work smoothly", "maxScore": 10, "weight": 0.25 },
+    { "id": "code_structure", "name": "Component Structure", "description": "Clean, reusable, maintainable frontend code", "maxScore": 10, "weight": 0.20 }
+  ],
+  "milestone_four": [
+    { "id": "schema_design", "name": "Database Schema", "description": "Well-structured collections/tables and relationships", "maxScore": 10, "weight": 0.30 },
+    { "id": "api_contracts", "name": "API / Endpoint Design", "description": "Clear routes, payloads, and error handling", "maxScore": 10, "weight": 0.30 },
+    { "id": "security_auth", "name": "Auth & Security Rules", "description": "Proper authentication and data access controls", "maxScore": 10, "weight": 0.20 },
+    { "id": "scalability", "name": "Scalability & Feasibility", "description": "Efficient queries and practical data modeling", "maxScore": 10, "weight": 0.20 }
+  ],
+  "milestone_five": [
+    { "id": "api_integration", "name": "Frontend-Backend Wiring", "description": "Real data flowing end-to-end without mocks", "maxScore": 10, "weight": 0.35 },
+    { "id": "auth_flow", "name": "Authentication Flow", "description": "Sign-in, session persistence, and protected routes", "maxScore": 10, "weight": 0.25 },
+    { "id": "error_handling", "name": "Error & Loading States", "description": "Graceful handling of network and validation errors", "maxScore": 10, "weight": 0.20 },
+    { "id": "data_persistence", "name": "Data Persistence", "description": "CRUD operations persist reliably in the database", "maxScore": 10, "weight": 0.20 }
+  ],
+  "milestone_six": [
+    { "id": "core_functionality", "name": "Core Features Working", "description": "Primary use cases function end-to-end", "maxScore": 10, "weight": 0.40 },
+    { "id": "creativity", "name": "Creativity & Innovation", "description": "Creative use of Google/modern tech stack", "maxScore": 10, "weight": 0.25 },
+    { "id": "implementation_feasibility", "name": "Implementation Feasibility", "description": "Practical, maintainable, and realistic architecture", "maxScore": 10, "weight": 0.20 },
+    { "id": "stability", "name": "Feature Stability", "description": "Core flows run without crashes", "maxScore": 10, "weight": 0.15 }
+  ],
+  "milestone_seven": [
+    { "id": "bug_resolution", "name": "Bug Fixes", "description": "Known issues and edge cases resolved", "maxScore": 10, "weight": 0.35 },
+    { "id": "edge_cases", "name": "Edge-Case Handling", "description": "Empty states, invalid inputs, and boundary checks", "maxScore": 10, "weight": 0.25 },
+    { "id": "performance", "name": "Performance", "description": "Fast load times and responsive interactions", "maxScore": 10, "weight": 0.20 },
+    { "id": "testing_coverage", "name": "Verification & Testing", "description": "Thorough manual or automated testing", "maxScore": 10, "weight": 0.20 }
+  ],
+  "milestone_eight": [
+    { "id": "live_deployment", "name": "Live Deployment", "description": "App is deployed and accessible via public URL", "maxScore": 10, "weight": 0.35 },
+    { "id": "readme_docs", "name": "README & Setup Docs", "description": "Clear documentation, architecture, and run steps", "maxScore": 10, "weight": 0.30 },
+    { "id": "env_config", "name": "Production Readiness", "description": "Clean build, env handling, and no console errors", "maxScore": 10, "weight": 0.20 },
+    { "id": "repo_hygiene", "name": "Repository Hygiene", "description": "Clean commit history and organized codebase", "maxScore": 10, "weight": 0.15 }
+  ],
+  "milestone_nine": [
+    { "id": "ui_polish", "name": "Final UI/UX Polish", "description": "Refined visuals, animations, and micro-interactions", "maxScore": 10, "weight": 0.30 },
+    { "id": "demo_flow", "name": "Demo Flow Readiness", "description": "Rehearsed, reliable walkthrough of key features", "maxScore": 10, "weight": 0.30 },
+    { "id": "pitch_deck", "name": "Pitch Deck Quality", "description": "Clear storytelling, problem, solution, and impact", "maxScore": 10, "weight": 0.25 },
+    { "id": "time_management", "name": "Presentation Timing", "description": "Concise delivery within allotted time", "maxScore": 10, "weight": 0.15 }
+  ],
+  "milestone_ten": [
+    { "id": "creativity_impact", "name": "Creativity & Impact", "description": "Originality and real-world value of the final product", "maxScore": 10, "weight": 0.30 },
+    { "id": "implementation_feasibility", "name": "Implementation Feasibility", "description": "Architecture, code quality, and real-world viability", "maxScore": 10, "weight": 0.30 },
+    { "id": "completeness", "name": "Product Completeness", "description": "Working, deployed, end-to-end solution", "maxScore": 10, "weight": 0.25 },
+    { "id": "final_pitch", "name": "Final Pitch & Demo", "description": "Clarity, confidence, and Q&A handling", "maxScore": 10, "weight": 0.15 }
+  ]
+}

@@ -128,42 +128,42 @@ export default function JudgeAssignments() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0a0a]">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010]">
+        <div className="animate-spin rounded-full h-12 w-12 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0a0a0a] py-8 px-4">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] py-8 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <Gavel className="text-blue-500" fontSize="large" />
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            <Gavel className="text-[#2563eb]" fontSize="large" />
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-black dark:text-white">
               Judge Team Assignments
             </h1>
           </div>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-black/60 dark:text-white/60">
             Assign teams to judges for milestone evaluation
           </p>
         </div>
 
         {/* Assignment Form */}
-        <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700 mb-8">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+        <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-[#202020] mb-8">
+          <h2 className="text-xl font-bold text-black dark:text-white mb-4">
             Create New Assignment
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-black/70 dark:text-white/70 mb-2">
                 Select Judge
               </label>
               <select
                 value={selectedJudge}
                 onChange={(e) => setSelectedJudge(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                className="w-full px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white"
               >
                 <option value="">-- Select Judge --</option>
                 {judges.map((judge) => (
@@ -175,13 +175,13 @@ export default function JudgeAssignments() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-black/70 dark:text-white/70 mb-2">
                 Select Team
               </label>
               <select
                 value={selectedTeam}
                 onChange={(e) => setSelectedTeam(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                className="w-full px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white"
               >
                 <option value="">-- Select Team --</option>
                 {teams.map((team) => (
@@ -195,7 +195,7 @@ export default function JudgeAssignments() {
             <div className="flex items-end">
               <button
                 onClick={assignTeamToJudge}
-                className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 font-medium"
+                className="w-full bg-[#2563eb] text-white py-2 px-4 rounded-full hover:shadow-lg transition-colors flex items-center justify-center gap-2 font-medium"
               >
                 <PersonAdd />
                 Assign
@@ -206,12 +206,12 @@ export default function JudgeAssignments() {
 
         {/* Judges List */}
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-black dark:text-white">
             Judge Assignments ({judges.length} judges)
           </h2>
           
           {judges.length === 0 && (
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6 text-center">
+            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-6 text-center">
               <p className="text-yellow-800 dark:text-yellow-300 font-medium mb-2">
                 No judges found
               </p>
@@ -224,25 +224,25 @@ export default function JudgeAssignments() {
           {judges.map((judge) => (
             <div
               key={judge.uid}
-              className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700"
+              className="bg-white dark:bg-[#141414] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-[#202020]"
             >
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-black dark:text-white">
                     {judge.firstName} {judge.lastName}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{judge.email}</p>
+                  <p className="text-sm text-black/60 dark:text-white/60">{judge.email}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                  <p className="text-2xl font-bold text-[#2563eb] dark:text-blue-400">
                     {judge.assignedTeams.length}
                   </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">Teams Assigned</p>
+                  <p className="text-xs text-black/60 dark:text-white/60">Teams Assigned</p>
                 </div>
               </div>
 
               {judge.assignedTeams.length === 0 ? (
-                <p className="text-gray-500 dark:text-gray-400 text-sm italic">
+                <p className="text-black/50 dark:text-white/60 text-sm italic">
                   No teams assigned yet
                 </p>
               ) : (
@@ -252,19 +252,19 @@ export default function JudgeAssignments() {
                     return (
                       <div
                         key={teamCode}
-                        className="bg-white dark:bg-[#0a0a0a] rounded-lg p-3 border border-gray-200 dark:border-gray-700 flex items-center justify-between"
+                        className="bg-white dark:bg-[#1b1b1b] rounded-xl p-3 border border-gray-100 dark:border-[#202020] flex items-center justify-between"
                       >
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white">
+                          <p className="font-medium text-black dark:text-white">
                             {team?.teamName || teamCode}
                           </p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <p className="text-xs text-black/50 dark:text-white/60">
                             Code: {teamCode}
                           </p>
                         </div>
                         <button
                           onClick={() => removeTeamFromJudge(judge.uid, teamCode)}
-                          className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                          className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors"
                           title="Remove assignment"
                         >
                           <Close fontSize="small" />
@@ -280,33 +280,33 @@ export default function JudgeAssignments() {
 
         {/* Teams Overview */}
         <div className="mt-8">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-2xl font-bold text-black dark:text-white mb-4">
             Teams Overview ({teams.length} teams)
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {teams.map((team) => (
               <div
                 key={team.teamCode}
-                className="bg-gray-50 dark:bg-[#141414] rounded-lg p-4 border border-gray-200 dark:border-gray-700"
+                className="bg-white dark:bg-[#141414] rounded-xl p-4 border border-gray-100 dark:border-[#202020]"
               >
                 <div className="flex items-start justify-between mb-2">
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-white">
+                    <h3 className="font-bold text-black dark:text-white">
                       {team.teamName}
                     </h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                    <p className="text-xs text-black/50 dark:text-white/60">
                       {team.teamCode}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
+                    <p className="text-lg font-bold text-[#2563eb] dark:text-blue-400">
                       {team.assignedJudges.length}
                     </p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">Judges</p>
+                    <p className="text-xs text-black/60 dark:text-white/60">Judges</p>
                   </div>
                 </div>
                 {team.assignedJudges.length === 0 ? (
-                  <p className="text-xs text-gray-500 dark:text-gray-400 italic">
+                  <p className="text-xs text-black/50 dark:text-white/60 italic">
                     No judges assigned
                   </p>
                 ) : (
@@ -316,7 +316,7 @@ export default function JudgeAssignments() {
                       return (
                         <span
                           key={judgeUid}
-                          className="text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-2 py-1 rounded-full"
+                          className="text-xs bg-black/5 dark:bg-[#1b1b1b] text-black/70 dark:text-white/70 px-2 py-1 rounded-full"
                         >
                           {judge?.firstName || "Unknown"}
                         </span>

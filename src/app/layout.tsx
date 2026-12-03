@@ -43,18 +43,16 @@ export function SignOutDialog() {
             <Link href={pathName}>
               <button>Not now</button>
             </Link>
-            <Link href={pathName}>
-              <button
-                className="font-medium text-[#1a73e8]"
-                onClick={() => {
-                  auth.signOut();
-                  localStorage.clear();
-                  window.location.href = "/";
-                }}
-              >
-                Sign out
-              </button>
-            </Link>
+            <button
+              className="font-medium text-[#1a73e8] cursor-pointer"
+              onClick={async () => {
+                await auth.signOut();
+                localStorage.clear();
+                window.location.href = "/";
+              }}
+            >
+              Sign out
+            </button>
           </div>
         </div>
       </dialog>
@@ -151,14 +149,13 @@ export function TopNavigationBar(props: any) {
           </div>
         </Link>
       )}
-      {/* Show "Confirm Participation" button if user paid but not in team yet */}
+      {/* Show "Join Team" button if user paid but not in team yet */}
       {user !== null &&
         !pathName.includes("/register") &&
-        !pathName.includes("/confirmation") &&
         userProgress === Progress.notYetTeamMember && (
-          <Link href="/confirmation" className="flex">
+          <Link href="/profile" className="flex">
             <button className="my-3 md:mx-3 mr-0 ml-3 py-[10px] bg-[#1a73e8] text-white font-medium text-sm px-5 rounded-lg">
-              Confirm Participation
+              Join team
             </button>
           </Link>
         )}
@@ -201,7 +198,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap"
           rel="stylesheet"
         />
       </head>

@@ -2,7 +2,6 @@
 import { db } from "@/lib/firebase";
 import { collection, getDocs, onSnapshot, doc } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { EmojiEvents, FilterList, VisibilityOff } from "@mui/icons-material";
 import type { TeamScore } from "@/interfaces/leaderboard";
 
 export default function Leaderboard() {
@@ -115,286 +114,187 @@ export default function Leaderboard() {
     setFilteredTeams(filtered);
   }, [filterMilestone, filterClassroom, teams]);
 
+  const isOverall = filterMilestone === "all" && filterClassroom === "all";
+  const milestoneKeys = Array.from({ length: 10 }, (_, i) => `milestone${i + 1}` as keyof TeamScore);
+  const selectClass =
+    "w-full px-4 py-2.5 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563eb]";
+  const cardClass =
+    "bg-white dark:bg-[#141414] border dark:border-2 border-gray-100 dark:border-[#202020]";
+  const medal: Record<number, { bg: string; label: string }> = {
+    1: { bg: "bg-[#fbbc04] text-black", label: "1st" },
+    2: { bg: "bg-[#9aa0a6] text-black", label: "2nd" },
+    3: { bg: "bg-[#cd7f32] text-white", label: "3rd" },
+  };
+
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0a0a]">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010]">
+        <div className="animate-spin rounded-full h-12 w-12 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]"></div>
       </div>
     );
   }
 
-  if (!isLeaderboardVisible) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0a0a] px-4">
-        <div className="text-center max-w-md">
-          <VisibilityOff className="text-gray-400 dark:text-gray-600 mx-auto mb-4" style={{ fontSize: 80 }} />
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
-            Leaderboard Hidden
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            The leaderboard is currently hidden between milestones. Check back soon to see updated rankings!
-          </p>
-        </div>
-      </div>
-    );
-  }
+  const podium = filteredTeams.length >= 3 && isOverall ? [filteredTeams[1], filteredTeams[0], filteredTeams[2]] : null;
+  const stats = [
+    { label: "Teams", value: teams.length },
+    { label: "Classrooms", value: classrooms.length },
+    { label: "Avg score", value: teams.length > 0 ? Math.round(teams.reduce((sum, t) => sum + t.totalScore, 0) / teams.length) : 0 },
+    { label: "Top score", value: teams.length > 0 ? teams[0].totalScore : 0 },
+  ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0a0a0a] py-8 px-4">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] text-(--foreground) py-8 md:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <EmojiEvents className="text-yellow-500" fontSize="large" />
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Leaderboard</h1>
-          </div>
-          <p className="text-gray-600 dark:text-gray-400">
-            Real-time team rankings across all milestones
+        <div className="mb-6 md:mb-8">
+          <span className="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 rounded-full border border-(--io-border) bg-white/50 dark:bg-[#121212]/50 backdrop-blur-sm text-xs md:text-sm font-medium text-gray-600 dark:text-white/50 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#34a853] animate-pulse" aria-hidden="true" />
+            Live rankings
+          </span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-(--foreground)/90">
+            <span className="text-black dark:text-white">Leaderboard</span>
+          </h1>
+          <p className="mt-2 text-base md:text-lg text-black/60 dark:text-white/60">
+            Team rankings across all milestones, updated in real time.
           </p>
         </div>
 
-        {/* Filters */}
-        <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700 mb-6">
-          <div className="flex items-center gap-2 mb-4">
-            <FilterList className="text-gray-600 dark:text-gray-400" />
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Filters</h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
-                View by Milestone
-              </label>
-              <select
-                value={filterMilestone}
-                onChange={(e) => setFilterMilestone(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              >
-                <option value="all">All Milestones (Total Score)</option>
-                <option value="1">Milestone 1</option>
-                <option value="2">Milestone 2</option>
-                <option value="3">Milestone 3</option>
-                <option value="4">Milestone 4</option>
-                <option value="5">Milestone 5</option>
-                <option value="6">Milestone 6</option>
-                <option value="7">Milestone 7</option>
-                <option value="8">Milestone 8</option>
-                <option value="9">Milestone 9</option>
-                <option value="10">Milestone 10</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
-                Filter by Classroom
-              </label>
-              <select
-                value={filterClassroom}
-                onChange={(e) => setFilterClassroom(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              >
-                <option value="all">All Classrooms</option>
-                {classrooms.map((classroom) => (
-                  <option key={classroom} value={classroom}>
-                    {classroom}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Top 3 Podium */}
-        {filterMilestone === "all" && filterClassroom === "all" && filteredTeams.length >= 3 && (
-          <div className="mb-8 grid grid-cols-3 gap-4">
-            {/* 2nd Place */}
-            <div className="bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 rounded-xl p-6 border-2 border-gray-300 dark:border-gray-600 flex flex-col items-center">
-              <div className="text-5xl mb-2">🥈</div>
-              <div className="text-6xl font-bold text-gray-600 dark:text-gray-400 mb-2">2</div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white text-center mb-1">
-                {filteredTeams[1].teamName}
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{filteredTeams[1].classroom}</p>
-              <div className="text-2xl font-bold text-gray-700 dark:text-gray-300">
-                {filteredTeams[1].totalScore} pts
+        {/* Stats */}
+        {isLeaderboardVisible && (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
+            {stats.map((st) => (
+              <div key={st.label} className="p-3 md:p-4 bg-white dark:bg-[#141414] rounded-xl">
+                <h4 className="font-bold text-lg md:text-2xl mb-0.5 text-black dark:text-white">{st.value}</h4>
+                <p className="text-xs md:text-sm text-black/60 dark:text-white/60">{st.label}</p>
               </div>
-            </div>
-
-            {/* 1st Place */}
-            <div className="bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30 rounded-xl p-6 border-4 border-yellow-400 dark:border-yellow-600 flex flex-col items-center transform scale-105">
-              <div className="text-6xl mb-2">🏆</div>
-              <div className="text-7xl font-bold text-yellow-600 dark:text-yellow-400 mb-2">1</div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center mb-1">
-                {filteredTeams[0].teamName}
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{filteredTeams[0].classroom}</p>
-              <div className="text-3xl font-bold text-yellow-700 dark:text-yellow-300">
-                {filteredTeams[0].totalScore} pts
-              </div>
-            </div>
-
-            {/* 3rd Place */}
-            <div className="bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900/30 dark:to-orange-800/30 rounded-xl p-6 border-2 border-orange-300 dark:border-orange-600 flex flex-col items-center">
-              <div className="text-5xl mb-2">🥉</div>
-              <div className="text-6xl font-bold text-orange-600 dark:text-orange-400 mb-2">3</div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white text-center mb-1">
-                {filteredTeams[2].teamName}
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{filteredTeams[2].classroom}</p>
-              <div className="text-2xl font-bold text-orange-700 dark:text-orange-300">
-                {filteredTeams[2].totalScore} pts
-              </div>
-            </div>
+            ))}
           </div>
         )}
 
-        {/* Full Leaderboard Table */}
-        <div className="bg-gray-50 dark:bg-[#141414] rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        {/* Filters */}
+        <div className={`grid grid-cols-1 ${isLeaderboardVisible ? "sm:grid-cols-2" : ""} gap-3 md:gap-4 mb-6`}>
+          {isLeaderboardVisible && (
+            <label className="block">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50 mb-1.5">
+                View by milestone
+              </span>
+              <select value={filterMilestone} onChange={(e) => setFilterMilestone(e.target.value)} className={selectClass}>
+                <option value="all">All milestones (total score)</option>
+                {milestoneKeys.map((_, i) => (
+                  <option key={i} value={String(i + 1)}>Milestone {i + 1}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className="block">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50 mb-1.5">
+              Filter by classroom
+            </span>
+            <select value={filterClassroom} onChange={(e) => setFilterClassroom(e.target.value)} className={selectClass}>
+              <option value="all">All classrooms</option>
+              {classrooms.map((classroom) => (
+                <option key={classroom} value={classroom}>{classroom}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {/* Podium */}
+        {podium && (
+          <div className="mb-6 grid grid-cols-3 gap-2 md:gap-4 items-end">
+            {podium.map((team) => {
+              const m = medal[team.rank];
+              const first = team.rank === 1;
+              return (
+                <div
+                  key={team.teamCode}
+                  className={`${cardClass} rounded-3xl p-4 md:p-6 flex flex-col items-center text-center ${first ? "md:pb-10 md:pt-8 ring-1 ring-black/10 dark:ring-white/20" : ""}`}
+                >
+                  <span className={`px-3 py-0.5 rounded-full text-xs font-bold ${m.bg}`}>{m.label}</span>
+                  <h3 className={`mt-3 font-bold text-black dark:text-white leading-snug ${first ? "text-base md:text-2xl" : "text-sm md:text-lg"}`}>
+                    {team.teamName}
+                  </h3>
+                  <p className="mt-0.5 text-xs md:text-sm text-black/50 dark:text-white/50">{team.classroom}</p>
+                  <div className={`mt-3 font-bold text-black dark:text-white ${first ? "text-2xl md:text-4xl" : "text-xl md:text-3xl"}`}>
+                    {team.totalScore}
+                    <span className="ml-1 text-xs md:text-sm font-medium text-black/50 dark:text-white/50">pts</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Table */}
+        <div className={`${cardClass} rounded-3xl overflow-hidden`}>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-200 dark:bg-gray-800">
-                <tr>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Rank</th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Team</th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Classroom</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M1</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M2</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M3</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M4</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M5</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M6</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M7</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M8</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M9</th>
-                  <th className="px-4 py-4 text-center text-xs font-semibold text-gray-900 dark:text-white">M10</th>
-                  <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900 dark:text-white">Total</th>
+              <thead>
+                <tr className="border-b border-black/10 dark:border-white/10 text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+                  <th className="px-4 md:px-6 py-4 text-left">Rank</th>
+                  <th className="px-4 md:px-6 py-4 text-left">Team</th>
+                  <th className="px-4 md:px-6 py-4 text-left">Classroom</th>
+                  {isLeaderboardVisible && milestoneKeys.map((_, i) => (
+                    <th key={i} className="px-2 py-4 text-center">M{i + 1}</th>
+                  ))}
+                  <th className="px-4 md:px-6 py-4 text-center">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {filteredTeams.map((team, index) => (
-                  <tr
-                    key={team.teamCode}
-                    className={`${
-                      team.rank <= 3 && filterMilestone === "all" && filterClassroom === "all"
-                        ? "bg-yellow-50 dark:bg-yellow-900/10"
-                        : "bg-white dark:bg-[#0a0a0a]"
-                    } hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors`}
-                  >
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl font-bold text-gray-900 dark:text-white">
+              <tbody className="divide-y divide-black/5 dark:divide-white/5">
+                {filteredTeams.map((team) => {
+                  const m = isOverall ? medal[team.rank] : undefined;
+                  return (
+                    <tr key={team.teamCode} className="hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors">
+                      <td className="px-4 md:px-6 py-3">
+                        <span
+                          className={`inline-flex items-center justify-center min-w-8 h-8 px-2 rounded-full text-sm font-bold ${
+                            m ? m.bg : "text-black/70 dark:text-white/70"
+                          }`}
+                        >
                           {team.rank}
                         </span>
-                        {team.rank === 1 && filterMilestone === "all" && filterClassroom === "all" && (
-                          <span className="text-2xl">🏆</span>
-                        )}
-                        {team.rank === 2 && filterMilestone === "all" && filterClassroom === "all" && (
-                          <span className="text-2xl">🥈</span>
-                        )}
-                        {team.rank === 3 && filterMilestone === "all" && filterClassroom === "all" && (
-                          <span className="text-2xl">🥉</span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div>
-                        <p className="font-semibold text-gray-900 dark:text-white">{team.teamName}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">{team.teamCode}</p>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">
-                      {team.classroom}
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
-                        {team.milestone1}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
-                        {team.milestone2}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
-                        {team.milestone3}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300">
-                        {team.milestone4}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-300">
-                        {team.milestone5}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300">
-                        {team.milestone6}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300">
-                        {team.milestone7}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300">
-                        {team.milestone8}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-lime-100 text-lime-800 dark:bg-lime-900/30 dark:text-lime-300">
-                        {team.milestone9}
-                      </span>
-                    </td>
-                    <td className="px-2 py-4 text-center">
-                      <span className="inline-block px-2 py-1 rounded text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
-                        {team.milestone10}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-center">
-                      <span className="inline-block px-4 py-2 rounded-lg text-lg font-bold bg-gray-900 text-white dark:bg-white dark:text-gray-900">
-                        {team.totalScore}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="px-4 md:px-6 py-3">
+                        <p className="font-bold text-black dark:text-white whitespace-nowrap">{team.teamName}</p>
+                        <p className="text-xs text-black/50 dark:text-white/50">{team.teamCode}</p>
+                      </td>
+                      <td className="px-4 md:px-6 py-3 text-sm text-black/60 dark:text-white/60 whitespace-nowrap">
+                        {team.classroom}
+                      </td>
+                      {isLeaderboardVisible && milestoneKeys.map((key) => {
+                        const v = team[key] as number;
+                        return (
+                          <td
+                            key={key}
+                            className={`px-2 py-3 text-center text-sm ${
+                              filterMilestone === String(milestoneKeys.indexOf(key) + 1)
+                                ? "font-bold text-black dark:text-white"
+                                : v
+                                ? "text-black/70 dark:text-white/70"
+                                : "text-black/25 dark:text-white/25"
+                            }`}
+                          >
+                            {v}
+                          </td>
+                        );
+                      })}
+                      <td className="px-4 md:px-6 py-3 text-center">
+                        <span className="inline-block px-3.5 py-1 rounded-full text-base font-bold bg-black text-white dark:bg-white dark:text-black">
+                          {team.totalScore}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
 
           {filteredTeams.length === 0 && (
             <div className="py-12 text-center">
-              <p className="text-gray-500 dark:text-gray-400">No teams found with the selected filters</p>
+              <p className="text-black/60 dark:text-white/60">No teams found with the selected filters</p>
             </div>
           )}
-        </div>
-
-        {/* Stats Summary */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
-            <p className="text-sm text-blue-600 dark:text-blue-400 mb-1">Total Teams</p>
-            <p className="text-2xl font-bold text-blue-700 dark:text-blue-300">{teams.length}</p>
-          </div>
-          <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
-            <p className="text-sm text-green-600 dark:text-green-400 mb-1">Classrooms</p>
-            <p className="text-2xl font-bold text-green-700 dark:text-green-300">{classrooms.length}</p>
-          </div>
-          <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4 border border-purple-200 dark:border-purple-800">
-            <p className="text-sm text-purple-600 dark:text-purple-400 mb-1">Avg Score</p>
-            <p className="text-2xl font-bold text-purple-700 dark:text-purple-300">
-              {teams.length > 0 ? Math.round(teams.reduce((sum, t) => sum + t.totalScore, 0) / teams.length) : 0}
-            </p>
-          </div>
-          <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-4 border border-yellow-200 dark:border-yellow-800">
-            <p className="text-sm text-yellow-600 dark:text-yellow-400 mb-1">Top Score</p>
-            <p className="text-2xl font-bold text-yellow-700 dark:text-yellow-300">
-              {teams.length > 0 ? teams[0].totalScore : 0}
-            </p>
-          </div>
         </div>
       </div>
     </div>

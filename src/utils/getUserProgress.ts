@@ -2,53 +2,49 @@ import { db } from "@/lib/firebase";
 import { doc, getDoc } from "firebase/firestore";
 import Progress from "./progress";
 
-/**
- * Determines the user's current registration progress
- * @param uid - The user's Firebase Auth UID
- * @returns Promise<Progress> - The user's current progress state
- */
 export default async function GetUserProgress(uid: string): Promise<Progress> {
   try {
-    const userDocRef = doc(db, "registrations", uid);
-    const userDoc = await getDoc(userDocRef);
+    const registrationRef = doc(db, "registrations", uid);
+    const registrationSnap = await getDoc(registrationRef);
 
-    if (!userDoc.exists()) {
+    if (!registrationSnap.exists()) {
       return Progress.noApplication;
     }
-    
-    const userData = userDoc.data();
 
-    // Check if payment is pending
+    const userData = registrationSnap.data();
+
+    // Check if user is in a team
+    const teamCode = userData.teamCode;
+    if (!teamCode) {
+      return Progress.notYetTeamMember;
+    }
+
+    // Check team's shortlist status
+    const teamSnap = await getDoc(doc(db, "teams", teamCode));
+    const teamData = teamSnap.exists() ? teamSnap.data() : null;
+    const shortlist = teamData?.shortlist;
+
+    if (shortlist === "rejected" || shortlist === "notShortlisted" || shortlist === false) {
+      return Progress.notShortlisted;
+    }
+
+    if (!shortlist || shortlist === "pending") {
+      return Progress.shortlistPending;
+    }
+
+    // Shortlisted: check payment status
     if (!userData.payment_status || userData.payment_status !== "captured") {
       return Progress.paymentPending;
     }
 
-    // Check if registration is complete
-    if (!userData.firstName || !userData.lastName || !userData.email) {
-      return Progress.incompleteRegistration;
-    }
-
-    // Check team membership status
-    // isTeamMember === -1 means they haven't completed confirmation yet (old flow)
-    if (userData.isTeamMember === -1) {
-      return Progress.notYetTeamMember;
-    }
-
-    // Check if user is a team lead
-    if (userData.isTeamLead === 1) {
+    // Shortlisted and paid
+    if (userData.role === "leader" || userData.isTeamLead === 1) {
       return Progress.completeRegistrationTeamLead;
     }
 
-    // User is a complete team member (isTeamMember === 1)
-    if (userData.isTeamMember === 1) {
-      return Progress.completeRegistration;
-    }
-
-    // User completed confirmation but not in a team yet (isTeamMember === 0)
-    // Still allow them to see their profile
     return Progress.completeRegistration;
   } catch (error) {
-    console.error("Error fetching user progress:", error);
+    console.error("Error getting user progress:", error);
     return Progress.noApplication;
   }
 }

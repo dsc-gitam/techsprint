@@ -37,24 +37,17 @@ export default function Hero() {
         if (user) {
             if (userProgress == null || userProgress === Progress.noApplication) {
                 router.push('/register');
-            } else if (userProgress === Progress.paymentPending) {
-                //TODO: Payment flow disabled - redirect to confirmation
-                window.location.href = "/confirmation";
-                return;
-            }
-            else if (userProgress === Progress.incompleteRegistration) {
-                window.location.href = "/confirmation";
-                return;
             } else {
-                router.push('/dashboard');
+                router.push('/profile');
             }
             return;
         }
 
         const provider = new GoogleAuthProvider();
         try {
-            await signInWithPopup(auth, provider);
-            router.push('/dashboard');
+            const result = await signInWithPopup(auth, provider);
+            const progress = await GetUserProgress(result.user.uid);
+            router.push(progress === Progress.noApplication ? '/register' : '/profile');
         } catch (error) {
             console.error("Error signing in", error);
         }
@@ -69,8 +62,9 @@ export default function Hero() {
         switch (userProgress) {
             case Progress.noApplication:
                 return registrationOpen ? "Register Now" : "Registration Closed";
-            case Progress.paymentPending:
-            case Progress.incompleteRegistration:
+            case Progress.shortlistPending: return "Reviewing Application";
+            case Progress.notShortlisted: return "Not Shortlisted";
+            case Progress.paymentPending: return "Complete Payment";
             case Progress.notYetTeamMember:
                 return "Complete Registration";
             case Progress.completeRegistration:
@@ -88,6 +82,9 @@ export default function Hero() {
         if (userProgress === Progress.completeRegistration ||
             userProgress === Progress.completeRegistrationTeamLead) {
             return "w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-green-500 text-white rounded-full text-base md:text-lg font-medium cursor-pointer hover:shadow-xl hover:scale-105 transition-all duration-300";
+        }
+        if (userProgress === Progress.shortlistPending) {
+            return "w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-amber-500 text-white rounded-full text-base md:text-lg font-medium cursor-not-allowed";
         }
         if (isRegistrationDisabled) {
             return "w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-gray-400 text-white rounded-full text-base md:text-lg font-medium cursor-not-allowed";
@@ -142,7 +139,7 @@ export default function Hero() {
 
                 <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-4">
                     <button
-                        onClick={isRegistrationDisabled ? undefined : handleRegister}
+                        onClick={isRegistrationDisabled || userProgress === Progress.shortlistPending ? undefined : handleRegister}
                         className={getButtonStyle()}
                         disabled={loading || isRegistrationDisabled}
                     >

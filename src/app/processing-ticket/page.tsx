@@ -17,11 +17,13 @@ export default function Page() {
           console.log("Payment Captured");
           setStatus("success");
           setTimeout(() => {
-            window.location.href = "/confirmation";
+            unsub();
+            window.location.href = "/profile";
           }, 5000);
         } else if (result?.payment_status === "failed") {
           console.log("Payment Failed");
           setStatus("failed");
+          unsub();
         }
       }
     );
@@ -43,7 +45,7 @@ export default function Page() {
   }, [status])
   return (
     <div className="w-full h-[calc(100vh-350px)] md:h-[calc(100vh-192px)] flex flex-col justify-center items-center">
-      {/* <p>Status: {status}</p> */}
+
       {status === "pending" && <><Loader /><h1 className="text-3xl">Processing Payment...</h1></>}
       {status === "success" && (
         <>
@@ -63,7 +65,7 @@ export default function Page() {
             Payment Failed
           </h1>
           <p>Try again later.</p>
-          <a href="/register" className="rounded-full px-8 py-3 mt-6 bg-black text-white">Try Again</a>
+          <a href="/profile" className="rounded-full px-8 py-3 mt-6 bg-black text-white">Try Again</a>
         </>
       )}
     </div>

@@ -1,11 +1,12 @@
 // User registration progress states
 enum Progress {
   noApplication = 0,
-  paymentPending = 1,
-  incompleteRegistration = 2,
-  notYetTeamMember = 3,
-  completeRegistration = 4,
-  completeRegistrationTeamLead = 5,
+  notYetTeamMember = 2,
+  shortlistPending = 3,
+  notShortlisted = 4,
+  paymentPending = 5,
+  completeRegistration = 6,
+  completeRegistrationTeamLead = 7,
 }
 
 export default Progress;

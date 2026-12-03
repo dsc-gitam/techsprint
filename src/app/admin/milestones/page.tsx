@@ -177,33 +177,33 @@ export default function MilestoneManagement() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0a0a]">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="min-h-screen flex items-center justify-center bg-black/5 dark:bg-[#101010]">
+        <div className="animate-spin rounded-full h-12 w-12 border-2 border-black/10 dark:border-white/15 border-t-[#2563eb]" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0a0a0a] py-8 px-4">
+    <div className="min-h-screen bg-black/5 dark:bg-[#101010] py-8 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <Assignment className="text-blue-500" fontSize="large" />
-                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <Assignment className="text-[#2563eb]" fontSize="large" />
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-black dark:text-white">
                   Milestone Management
                 </h1>
               </div>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-black/60 dark:text-white/60">
                 Configure and manage hackathon milestones
               </p>
             </div>
             {!showAddForm && (
               <button
                 onClick={() => setShowAddForm(true)}
-                className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                className="flex items-center gap-2 px-6 py-3 bg-[#2563eb] text-white rounded-full hover:shadow-lg transition-colors font-medium"
               >
                 <Add />
                 Add Milestone
@@ -214,14 +214,14 @@ export default function MilestoneManagement() {
 
         {/* Add/Edit Form */}
         {showAddForm && (
-          <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-200 dark:border-gray-700 mb-8">
+          <div className="bg-white dark:bg-[#141414] rounded-3xl p-6 md:p-8 border border-gray-100 dark:border-[#202020] mb-8">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-xl font-bold text-black dark:text-white">
                 {editingId ? "Edit Milestone" : "Add New Milestone"}
               </h2>
               <button
                 onClick={resetForm}
-                className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 text-black/60 dark:text-white/60 hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-colors"
               >
                 <Close />
               </button>
@@ -230,7 +230,7 @@ export default function MilestoneManagement() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                  <label className="block text-sm font-medium text-black dark:text-white mb-2">
                     Title *
                   </label>
                   <input
@@ -239,19 +239,19 @@ export default function MilestoneManagement() {
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     placeholder="MILESTONE #X: Title"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                  <label className="block text-sm font-medium text-black dark:text-white mb-2">
                     Day *
                   </label>
                   <select
                     required
                     value={formData.format}
                     onChange={(e) => setFormData({ ...formData, format: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white"
                   >
                     <option value="">-- Select Day --</option>
                     <option value="Day 1">Day 1</option>
@@ -260,7 +260,7 @@ export default function MilestoneManagement() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                  <label className="block text-sm font-medium text-black dark:text-white mb-2">
                     Time (HH:MM) *
                   </label>
                   <input
@@ -268,7 +268,7 @@ export default function MilestoneManagement() {
                     required
                     value={formData.time}
                     onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white"
                   />
                 </div>
 
@@ -278,9 +278,9 @@ export default function MilestoneManagement() {
                       type="checkbox"
                       checked={formData.enabled}
                       onChange={(e) => setFormData({ ...formData, enabled: e.target.checked })}
-                      className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+                      className="w-5 h-5 text-[#2563eb] border-black/10 rounded focus:ring-2 focus:ring-[#2563eb]"
                     />
-                    <span className="text-sm font-medium text-gray-900 dark:text-white">
+                    <span className="text-sm font-medium text-black dark:text-white">
                       Enable milestone
                     </span>
                   </label>
@@ -288,7 +288,7 @@ export default function MilestoneManagement() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                <label className="block text-sm font-medium text-black dark:text-white mb-2">
                   Description (optional)
                 </label>
                 <textarea
@@ -296,14 +296,14 @@ export default function MilestoneManagement() {
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Additional details about this milestone..."
                   rows={3}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-black/10 dark:border-white/15 rounded-xl bg-white dark:bg-[#1b1b1b] text-black dark:text-white"
                 />
               </div>
 
               <div className="flex gap-3">
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center gap-2"
+                  className="px-6 py-2 bg-[#2563eb] text-white rounded-full hover:shadow-lg transition-colors font-medium flex items-center gap-2"
                 >
                   <Check />
                   {editingId ? "Update Milestone" : "Create Milestone"}
@@ -311,7 +311,7 @@ export default function MilestoneManagement() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-6 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                  className="px-6 py-2 bg-black/5 dark:bg-[#1b1b1b] text-black dark:text-white rounded-xl hover:bg-black/10 dark:hover:bg-white/15 transition-colors"
                 >
                   Cancel
                 </button>
@@ -322,37 +322,37 @@ export default function MilestoneManagement() {
 
         {/* Milestones List */}
         <div className="space-y-4">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-black dark:text-white">
             Current Milestones ({milestones.length})
           </h2>
           
           {milestones.length === 0 ? (
-            <div className="bg-gray-50 dark:bg-[#141414] rounded-xl p-12 border border-gray-200 dark:border-gray-700 text-center">
-              <p className="text-gray-500 dark:text-gray-400">No milestones configured yet</p>
+            <div className="bg-white dark:bg-[#141414] rounded-xl p-12 border border-gray-100 dark:border-[#202020] text-center">
+              <p className="text-black/50 dark:text-white/60">No milestones configured yet</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {milestones.map((milestone, index) => (
                 <div
                   key={milestone.id}
-                  className={`rounded-xl p-6 border-2 transition-all ${
+                  className={`rounded-3xl p-6 md:p-8 border-2 transition-all ${
                     milestone.enabled
-                      ? "bg-white dark:bg-[#0a0a0a] border-gray-200 dark:border-gray-700"
-                      : "bg-gray-100 dark:bg-gray-900 border-gray-300 dark:border-gray-600 opacity-60"
+                      ? "bg-white dark:bg-[#1b1b1b] border-gray-100 dark:border-[#202020]"
+                      : "bg-black/5 dark:bg-[#141414] border-black/10 dark:border-white/15 opacity-60"
                   }`}
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
-                        <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
+                      <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-[#1b1b1b] flex items-center justify-center">
+                        <span className="text-lg font-bold text-[#2563eb] dark:text-blue-400">
                           {index + 1}
                         </span>
                       </div>
                       <div>
-                        <h3 className="font-bold text-gray-900 dark:text-white">
+                        <h3 className="font-bold text-black dark:text-white">
                           {milestone.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-black/60 dark:text-white/60">
                           {milestone.format} • {milestone.time}
                         </p>
                       </div>
@@ -361,10 +361,10 @@ export default function MilestoneManagement() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => toggleEnabled(milestone.id, milestone.enabled)}
-                        className={`p-2 rounded-lg transition-colors ${
+                        className={`p-2 rounded-xl transition-colors ${
                           milestone.enabled
                             ? "text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20"
-                            : "text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+                            : "text-black/40 hover:bg-black/5 dark:hover:bg-white/10"
                         }`}
                         title={milestone.enabled ? "Disable" : "Enable"}
                       >
@@ -373,7 +373,7 @@ export default function MilestoneManagement() {
                       
                       <button
                         onClick={() => handleEdit(milestone)}
-                        className="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors"
+                        className="p-2 text-[#2563eb] hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-colors"
                         title="Edit"
                       >
                         <Edit />
@@ -381,7 +381,7 @@ export default function MilestoneManagement() {
                       
                       <button
                         onClick={() => handleDelete(milestone.id)}
-                        className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                        className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors"
                         title="Delete"
                       >
                         <Delete />
@@ -390,7 +390,7 @@ export default function MilestoneManagement() {
                   </div>
                   
                   {milestone.description && (
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                    <p className="text-sm text-black/60 dark:text-white/60 mt-2">
                       {milestone.description}
                     </p>
                   )}
@@ -399,11 +399,11 @@ export default function MilestoneManagement() {
                     <span className={`text-xs px-2 py-1 rounded-full ${
                       milestone.enabled
                         ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
-                        : "bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400"
+                        : "bg-black/5 text-black/60 dark:bg-[#1b1b1b] dark:text-gray-400"
                     }`}>
                       {milestone.enabled ? "Active" : "Disabled"}
                     </span>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-black/50 dark:text-white/60">
                       ID: {milestone.id}
                     </span>
                   </div>
@@ -414,11 +414,11 @@ export default function MilestoneManagement() {
         </div>
 
         {/* Help Section */}
-        <div className="mt-8 bg-blue-50 dark:bg-blue-900/20 rounded-xl p-6 border border-blue-200 dark:border-blue-800">
-          <h3 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-2">
+        <div className="mt-8 bg-black/5 dark:bg-[#1b1b1b] rounded-3xl p-6 md:p-8 border border-transparent dark:border-transparent">
+          <h3 className="text-lg font-bold text-black dark:text-white mb-2">
             ℹ️ Milestone Management Guide
           </h3>
-          <ul className="space-y-2 text-sm text-blue-800 dark:text-blue-200">
+          <ul className="space-y-2 text-sm text-black/70 dark:text-white/70">
             <li>• <strong>Enable/Disable:</strong> Toggle visibility without deleting</li>
             <li>• <strong>Edit:</strong> Update milestone details at any time</li>
             <li>• <strong>Delete:</strong> Permanently remove milestone (use with caution)</li>
