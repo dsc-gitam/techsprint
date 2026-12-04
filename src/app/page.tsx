@@ -11,7 +11,7 @@ import Links from '@/components/Links';
 import { MARQUEE_LOGOS, LOGO_GAP } from '@/utils/marquee_logos';
 import Timeline from '@/components/home/Timeline';
 
-const Countdown = dynamic(() => import("@/components/countdown"), {
+const Countdown = dynamic(() => import("@/components/countdown/Countdown"), {
     ssr: false,
 });
 
