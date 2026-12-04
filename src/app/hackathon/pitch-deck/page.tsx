@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import { useAuthContext } from "@/context/AuthContext";
 import { db } from "@/lib/firebase";
 import { getDoc, doc, updateDoc, serverTimestamp } from "firebase/firestore";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useRouter } from "next/navigation";
 import { CloudUpload, VideoLibrary, CheckCircle, Description } from "@mui/icons-material";
 import Link from "next/link";
@@ -96,11 +95,14 @@ export default function PitchDeckSubmission() {
     setSubmitting(true);
 
     try {
-      // Upload file to Firebase Storage
-      const storage = getStorage();
-      const fileRef = ref(storage, `pitch-decks/${teamData.teamCode}_${Date.now()}.${pitchDeckFile.name.split('.').pop()}`);
-      await uploadBytes(fileRef, pitchDeckFile);
-      const downloadURL = await getDownloadURL(fileRef);
+      // Upload file to Cloudflare R2
+      const key = `pitch-decks/${teamData.teamCode}_${Date.now()}.${pitchDeckFile.name.split('.').pop()}`;
+      const formData = new FormData();
+      formData.append("file", pitchDeckFile);
+      formData.append("key", key);
+      const uploadRes = await fetch("/api/r2", { method: "POST", body: formData });
+      if (!uploadRes.ok) throw new Error("R2 upload failed");
+      const { url: downloadURL } = await uploadRes.json();
 
       // Update team document
       await updateDoc(doc(db, "teams", teamData.teamCode), {

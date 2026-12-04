@@ -20,6 +20,7 @@ export default function Profile() {
   const [teamData, setTeamData] = useState<any>(undefined);
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [userProgress, setUserProgress] = useState<Progress | null>(null);
+  const [showQRDialog, setShowQRDialog] = useState(false);
   const [tabIndex, setTabIndex] = useState(0);
   const [popUp, setPopUp] = useState(false);
 
@@ -335,17 +336,13 @@ export default function Profile() {
                     </div>
                   </div>
                 ) : userProgress === Progress.notYetTeamMember || userProgress === Progress.noApplication ? <div></div> : (
-                  <div className="w-full bg-white dark:bg-[#141414] rounded-3xl p-6 md:p-8 border dark:border-2 border-gray-100 dark:border-[#202020]">
-                    <p className="text-lg font-bold text-black dark:text-white mb-4 text-center">Your QR Code</p>
-                    <div className="flex justify-center">
-                      <QRCode
-                        size={256}
-                        style={{ height: "auto", maxWidth: "100%", width: "100%" }}
-                        value={user?.uid ?? ""}
-                        viewBox={`0 0 256 256`}
-                      />
-                    </div>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowQRDialog(true)}
+                    className="w-full py-3 px-6 rounded-full bg-[#2563eb] text-white font-medium hover:shadow-lg transition-all cursor-pointer"
+                  >
+                    Show QR
+                  </button>
                 )}
 
                 <Link
@@ -745,6 +742,39 @@ export default function Profile() {
             >
               Pay ₹300
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* QR Code Dialog */}
+      {showQRDialog && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          onClick={() => setShowQRDialog(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-[#252525] p-6 shadow-2xl relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowQRDialog(false)}
+              aria-label="Close QR dialog"
+              className="absolute top-4 right-4 p-1.5 rounded-full text-black/50 dark:text-white/50 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+            >
+              ✕
+            </button>
+            <p className="text-lg font-bold text-black dark:text-white mb-4 text-center">
+              Your QR Code
+            </p>
+            <div className="flex justify-center bg-white p-4 rounded-2xl">
+              <QRCode
+                size={220}
+                style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                value={user?.uid ?? ""}
+                viewBox="0 0 256 256"
+              />
+            </div>
           </div>
         </div>
       )}

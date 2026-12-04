@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
-import { db, storage } from "@/lib/firebase";
+import { db } from "@/lib/firebase";
 import { useAuthContext } from "@/context/AuthContext";
-import { getDoc, doc } from "firebase/firestore";
+import { getDoc, doc, updateDoc } from "firebase/firestore";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CameraAlt, PhotoCamera, Check, Delete, ArrowBack } from "@mui/icons-material";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import type { PhotoboothUserData as UserData } from "@/interfaces/photobooth";
 
 export default function StaffPhotoCapture() {
@@ -152,12 +151,29 @@ export default function StaffPhotoCapture() {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    
+    const targetAspect = 4 / 6;
+    const videoAspect = video.videoWidth / video.videoHeight;
+
+    let sx = 0;
+    let sy = 0;
+    let sw = video.videoWidth;
+    let sh = video.videoHeight;
+
+    if (videoAspect > targetAspect) {
+      sw = video.videoHeight * targetAspect;
+      sx = (video.videoWidth - sw) / 2;
+    } else {
+      sh = video.videoWidth / targetAspect;
+      sy = (video.videoHeight - sh) / 2;
+    }
+
+    // 4x6 inch portrait at 300 DPI (1200x1800)
+    canvas.width = 1200;
+    canvas.height = 1800;
+
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = 'high';
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    context.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
 
     const photoUrl = canvas.toDataURL("image/jpeg", 0.95);
     setPhotos([...photos, photoUrl]);
@@ -179,12 +195,21 @@ export default function StaffPhotoCapture() {
       const uploadPromises = photos.map(async (photoData, index) => {
         const blob = await (await fetch(photoData)).blob();
         const timestamp = Date.now();
-        const storageRef = ref(storage, `photobooth/${participantUid}/${timestamp}_${index}.jpg`);
-        await uploadBytes(storageRef, blob);
-        return await getDownloadURL(storageRef);
+        const formData = new FormData();
+        formData.append("file", blob, `${timestamp}_${index}.jpg`);
+        formData.append("key", `photobooth/${participantUid}/${timestamp}_${index}.jpg`);
+        const res = await fetch("/api/r2", { method: "POST", body: formData });
+        if (!res.ok) throw new Error("R2 upload failed");
+        const data = await res.json();
+        return data.url;
       });
 
-      await Promise.all(uploadPromises);
+      const urls = await Promise.all(uploadPromises);
+      if (participantUid) {
+        await updateDoc(doc(db, "registrations", participantUid), {
+          photoboothPhotos: urls,
+        });
+      }
       
       stopCamera();
       router.push(`/photobooth/select?uid=${participantUid}`);
@@ -269,12 +294,19 @@ export default function StaffPhotoCapture() {
                     ))}
                   </select>
                 )}
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  className="w-full max-w-sm mx-auto aspect-[9.5/14.4] object-cover bg-black rounded-xl"
-                />
+                <div className="relative w-full max-w-sm mx-auto aspect-[4/6] rounded-xl overflow-hidden bg-black">
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                  {/* 9.5 x 14.4 cm inner safe-frame guide inside 4x6 in (10.16 x 15.24 cm) */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-[3.25%] inset-y-[2.75%] border-2 border-dashed border-white/70 rounded-sm"
+                  />
+                </div>
               </div>
             )}
 

@@ -1,62 +1,53 @@
 export default function Gallery() {
-  // Cloudinary base with auto-format, auto-quality, and responsive sizing
-  const cloudinaryBase = "https://res.cloudinary.com/dlhw4q5rh/image/upload/";
+  const r2Base = "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/gallery";
 
   return (
     <div className="photos_grid">
       <img
-        crossOrigin="anonymous"
         className="grid_item object-top"
-        src={`${cloudinaryBase}/v1767012101/1_gt8bkr.jpg`}
+        src={`${r2Base}/1_gt8bkr.webp`}
         alt="Web Study Jams at GITAM University"
         loading="lazy"
       />
       <img
-        crossOrigin="anonymous"
         className="grid_item"
-        src={`${cloudinaryBase}/v1767012097/2_vl0eyx.jpg`}
+        src={`${r2Base}/2_vl0eyx.webp`}
         alt="Hacktober Fest at GVP"
         loading="lazy"
       />
       <img
-        crossOrigin="anonymous"
         className="grid_item"
-        src={`${cloudinaryBase}/v1767012099/3_xogicy.jpg`}
+        src={`${r2Base}/3_xogicy.webp`}
         alt="GDGoC GITAM Event"
         loading="lazy"
       />
       <img
-        crossOrigin="anonymous"
         className="grid_item"
-        src={`${cloudinaryBase}/v1767012098/4_ofokmf.jpg`}
+        src={`${r2Base}/4_ofokmf.webp`}
         alt="GDGoC GITAM Workshop"
         loading="lazy"
       />
       <img
-        crossOrigin="anonymous"
         className="grid_item"
-        src={`${cloudinaryBase}/v1767012099/5_ozbxvl.jpg`}
+        src={`${r2Base}/5_ozbxvl.webp`}
         alt="GDGoC GITAM Session"
         loading="lazy"
       />
       <img
-        crossOrigin="anonymous"
         className="grid_item"
-        src={`${cloudinaryBase}/v1767012101/7_m9dqxk.jpg`}
+        src={`${r2Base}/7_m9dqxk.webp`}
         alt="GDGoC GITAM Hackathon"
         loading="lazy"
       />
       <img
-        crossOrigin="anonymous"
         className="grid_item"
-        src={`${cloudinaryBase}/v1767012098/6_vrpc7j.jpg`}
+        src={`${r2Base}/6_vrpc7j.webp`}
         alt="GDGoC GITAM Community"
         loading="lazy"
       />
       <img
-        crossOrigin="anonymous"
         className="grid_item"
-        src={`${cloudinaryBase}/v1767012100/8_zxs8dz.jpg`}
+        src={`${r2Base}/8_zxs8dz.webp`}
         alt="Cloud Study Jams participants wearing their swags at MVGR"
         loading="lazy"
       />
