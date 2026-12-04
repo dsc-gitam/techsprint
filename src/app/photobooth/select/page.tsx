@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { db, storage } from "@/lib/firebase";
+import { db } from "@/lib/firebase";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ref, listAll, getDownloadURL } from "firebase/storage";
 import { collection, query, where, getDocs, addDoc, serverTimestamp, getDoc, doc } from "firebase/firestore";
 import { Check, PhotoLibrary, Print, ArrowBack } from "@mui/icons-material";
 import type { PhotoboothUserData as UserData } from "@/interfaces/photobooth";
@@ -75,18 +74,13 @@ export default function PhotoSelection() {
         return;
       }
 
-      const folderRef = ref(storage, `photobooth/${uid}`);
-      const result = await listAll(folderRef);
+      const urls: string[] = userDoc.data()?.photoboothPhotos || [];
 
-      if (result.items.length === 0) {
+      if (urls.length === 0) {
         alert("No photos found. Please take photos first.");
         router.push("/staff/scanner");
         return;
       }
-
-      const urls = await Promise.all(
-        result.items.map((item) => getDownloadURL(item))
-      );
 
       setPhotos(urls);
       setLoading(false);

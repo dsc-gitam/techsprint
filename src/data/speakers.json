@@ -1,338 +1,98 @@
 [
-    {
-        "id": "109",
-        "name": "Manas Malla",
-        "company": {
-            "name": "the ananta",
-            "designation": "Founder, CEO"
-        },
-        "community_title": "Google Product Expert for Android,\nGoogle Developer Groups Vizag Core Contributor",
-        "image": "https://res.cloudinary.com/startup-grind/image/upload/c_fill,w_250,h_250,g_center/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/avatars/manas_malla_PcTXqM4.jpg",
-        "bio": "Google Developer Student Club Lead, GITAM. Life's too short & beautiful! Keep making miracles and enjoy what life throws at us with an enthusiastic spirit and bright smile. Building solutions is my ikigai. a Designer, Developer, Speaker, Student and Tech Geek. I specialise in Swift Development, UI/UX design, Android development, Flutter Development and open-source contribtion.",
-        "social": {
-            "linkedin": "manasmalla",
-            "twitter": "malla_manas_",
-            "web": "https://manasmalla.dev"
-        }
+  {
+    "id": "109",
+    "name": "Manas Malla",
+    "company": {
+      "name": "the ananta",
+      "designation": "Founder, CEO"
     },
-    {
-        "id": "110",
-        "name": "Kavya Chandana",
-        "company": {
-            "name": "the ananta",
-            "designation": "CFO"
-        },
-        "community_title": "GDGoC GITAM Core Team",
-        "image": "https://github.com/Kavya-chandana.png",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "111",
-        "name": "Varshita Palleti",
-        "company": {
-            "name": "the ananta",
-            "designation": "Front-end Engineer"
-        },
-        "community_title": "GDGoC GITAM Core Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1767189232/Varshita_fqkkzb.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "112",
-        "name": "Jayadhar Ummadisingu",
-        "company": {
-            "name": "the ananta",
-            "designation": "Backend Engineer"
-        },
-        "community_title": "GDGoC GITAM Core Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1767189233/Jayadhar_Ummadisingu_gts2vw.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "113",
-        "name": "Yashwanth Kamireddi",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991613/Yashwanth_Kamireddi_os8fu1.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "https://www.linkedin.com/in/yashwanthkamireddi/?originalSubdomain=in",
-            "twitter": "",
-            "web": "https://www.yashwanthkamireddi.dev/"
-        }
-    },
-    {
-        "id": "114",
-        "name": "Aafthab Ali",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991622/Aftab_Ali_j7xluo.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "115",
-        "name": "Chaitanya Sameer",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991618/Chaitanya_Sameer_az2ci0.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "116",
-        "name": "Deva Harshini",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991620/Deva_Harshini_tiogrf.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "117",
-        "name": "Gagana",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991619/Gagana_sgp8gf.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "118",
-        "name": "Jaswanth Kumar",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991628/Jaswanth_Kumar_cz9e9w.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "119",
-        "name": "K Sharvan",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991623/K_Sharvan_znnlot.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "120",
-        "name": "M.G.S.S Srikar",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991625/M.G.S.S_Srikar_xvimcj.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "121",
-        "name": "Pavan Kumar",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991627/Pavan_Kumar_axeprk.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "122",
-        "name": "Sanvi Seetha",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991616/Sanvi_Seetha_osj2tt.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "123",
-        "name": "Tummala Somanadh",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991623/Tummala_Somanadh_nabuku.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "124",
-        "name": "V Sohana",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991615/V_Sohana_hmydkm.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "125",
-        "name": "Vaibhav",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991617/Vaibhav_af7o5n.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "126",
-        "name": "Satwika Rejeti",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1766991614/Satwika_Rejeti_rnn0fh.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "127",
-        "name": "Aashita",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1767021669/Aashita_fq7qbd.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "128",
-        "name": "Srinivasam Konchada",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1767021669/Srinivasam_Konchada_rfp5ku.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
-    },
-    {
-        "id": "129",
-        "name": "Dheeraj",
-        "company": {
-            "name": "",
-            "designation": ""
-        },
-        "community_title": "GDGoC GITAM Team",
-        "image": "https://res.cloudinary.com/dlhw4q5rh/image/upload/c_fill,w_200,h_200,g_face,f_auto,q_auto/v1767189232/Dheeraj_epn8gi.jpg",
-        "bio": "",
-        "social": {
-            "linkedin": "",
-            "twitter": "",
-            "web": ""
-        }
+    "community_title": "Google Product Expert for Android,\nGoogle Developer Groups Vizag Core Contributor",
+    "image": "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/team/manas_malla_PcTXqM4.jpg",
+    "bio": "Google Developer Student Club Lead, GITAM. Life's too short & beautiful! Keep making miracles and enjoy what life throws at us with an enthusiastic spirit and bright smile. Building solutions is my ikigai. a Designer, Developer, Speaker, Student and Tech Geek. I specialise in Swift Development, UI/UX design, Android development, Flutter Development and open-source contribtion.",
+    "social": {
+      "linkedin": "manasmalla",
+      "twitter": "malla_manas_",
+      "web": "https://manasmalla.dev"
     }
+  },
+  {
+    "id": "117",
+    "name": "Gagana Bandaru",
+    "company": {
+      "name": "GITAM",
+      "designation": "Student"
+    },
+    "community_title": "Organizer, Google Developer Groups GITAM",
+    "image": "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/team/Gagana_sgp8gf.jpg",
+    "bio": "",
+    "social": {
+      "linkedin": "",
+      "twitter": "",
+      "web": ""
+    }
+  },
+  {
+    "id": "115",
+    "name": "Chaitanya Sameer",
+    "company": {
+      "name": "GITAM",
+      "designation": "Student"
+    },
+    "community_title": "Organizer, Google Developer Groups GITAM",
+    "image": "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/team/Chaitanya_Sameer_az2ci0.jpg",
+    "bio": "",
+    "social": {
+      "linkedin": "",
+      "twitter": "",
+      "web": ""
+    }
+  },
+  {
+    "id": "126",
+    "name": "Satwika Rejeti",
+    "company": {
+      "name": "GITAM",
+      "designation": "Student"
+    },
+    "community_title": "Organizer, Google Developer Groups GITAM",
+    "image": "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/team/Satwika_Rejeti_rnn0fh.jpg",
+    "bio": "",
+    "social": {
+      "linkedin": "",
+      "twitter": "",
+      "web": ""
+    }
+  },
+  {
+    "id": "118",
+    "name": "Jaswanth Kumar",
+    "company": {
+      "name": "GITAM",
+      "designation": "Student"
+    },
+    "community_title": "Tech Lead",
+    "image": "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/team/Jaswanth_Kumar_cz9e9w.jpg",
+    "bio": "",
+    "social": {
+      "linkedin": "",
+      "twitter": "",
+      "web": ""
+    }
+  },
+  {
+    "id": "121",
+    "name": "Pavan Kumar",
+    "company": {
+      "name": "GITAM",
+      "designation": "Student"
+    },
+    "community_title": "Tech Lead",
+    "image": "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/team/Pavan_Kumar_axeprk.jpg",
+    "bio": "",
+    "social": {
+      "linkedin": "",
+      "twitter": "",
+      "web": ""
+    }
+  }
 ]

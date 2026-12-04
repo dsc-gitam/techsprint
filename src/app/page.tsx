@@ -58,7 +58,7 @@ export default function Home() {
             <Partners />
             {/* <Streams /> */}
             <img
-                src="https://res.cloudinary.com/dlhw4q5rh/image/upload/v1767012101/9_nrcnyw.jpg"
+                src="https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev/gallery/9_nrcnyw.webp"
                 className="w-full h-[400px] md:h-[700px] object-cover"
                 alt="GDG on Campus GITAM event"
             />

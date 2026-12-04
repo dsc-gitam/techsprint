@@ -17,6 +17,7 @@ export default function PrinterClient() {
   const [printerName] = useState(`Printer-${Math.random().toString(36).substring(7)}`);
   const [lastHeartbeat, setLastHeartbeat] = useState<Date>(new Date());
   const [selectedPrinterName, setSelectedPrinterName] = useState<string>("");
+  const processingIdsRef = useRef<Set<string>>(new Set());
   const [availablePrinters, setAvailablePrinters] = useState<string[]>([]);
 
   const wakeLockRef = useRef<any>(null);
@@ -123,6 +124,10 @@ export default function PrinterClient() {
   };
 
   const handleAutoPrint = async (job: PrintJob, retryCount = 0) => {
+    if (retryCount === 0) {
+      if (processingIdsRef.current.has(job.id)) return;
+      processingIdsRef.current.add(job.id);
+    }
     console.log(`Processing print job for ${job.userName}`);
     setCurrentJob(job);
 
@@ -148,7 +153,11 @@ export default function PrinterClient() {
           failedPrints: prev.failedPrints,
         }));
 
-        setRecentJobs((prev) => [{ ...job, status: "completed" }, ...prev.slice(0, 9)]);
+        setRecentJobs((prev) =>
+          prev.some((j) => j.id === job.id)
+            ? prev
+            : [{ ...job, status: "completed" }, ...prev.slice(0, 9)]
+        );
         setCurrentJob(null);
       } else {
         throw new Error("Print failed");
@@ -173,7 +182,11 @@ export default function PrinterClient() {
         failedPrints: prev.failedPrints + 1,
       }));
 
-      setRecentJobs((prev) => [{ ...job, status: "failed" }, ...prev.slice(0, 9)]);
+      setRecentJobs((prev) =>
+        prev.some((j) => j.id === job.id)
+          ? prev
+          : [{ ...job, status: "failed" }, ...prev.slice(0, 9)]
+      );
       setCurrentJob(null);
     }
   };
@@ -191,14 +204,21 @@ export default function PrinterClient() {
         return;
       }
 
-      iframeDoc.open();
-      iframeDoc.write(`
+      const printWindow = window.open("", "_blank", "width=800,height=600");
+      if (!printWindow) {
+        alert("Please allow pop-ups for this site to print photos.");
+        resolve(false);
+        return;
+      }
+
+      printWindow.document.open();
+      printWindow.document.write(`
         <!DOCTYPE html>
         <html>
         <head>
           <style>
             @page {
-              size: auto;
+              size: 4in 6in;
               margin: 0mm;
             }
             * {
@@ -227,17 +247,17 @@ export default function PrinterClient() {
         </body>
         </html>
       `);
-      iframeDoc.close();
+      printWindow.document.close();
 
-      const img = iframeDoc.querySelector("img");
+      const img = printWindow.document.querySelector("img");
       if (!img) {
-        document.body.removeChild(iframe);
+        printWindow.close();
         resolve(false);
         return;
       }
 
       const loadTimeout = setTimeout(() => {
-        document.body.removeChild(iframe);
+        printWindow.close();
         resolve(false);
       }, 10000);
 
@@ -246,21 +266,16 @@ export default function PrinterClient() {
 
         setTimeout(() => {
           try {
-            // Show alert with printer reminder if specific printer selected
-            if (selectedPrinterName) {
-              // Note: window.print() will open browser's print dialog
-              // User must manually select the printer there
-            }
-            
-            iframe.contentWindow?.print();
+            printWindow.focus();
+            printWindow.print();
 
             setTimeout(() => {
-              document.body.removeChild(iframe);
+              printWindow.close();
               resolve(true);
             }, 2000);
           } catch (error) {
             console.error("Print command error:", error);
-            document.body.removeChild(iframe);
+            printWindow.close();
             resolve(false);
           }
         }, 500);
@@ -268,7 +283,7 @@ export default function PrinterClient() {
 
       img.onerror = () => {
         clearTimeout(loadTimeout);
-        document.body.removeChild(iframe);
+        printWindow.close();
         resolve(false);
       };
     });
