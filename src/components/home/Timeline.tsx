@@ -2,16 +2,23 @@ const events = [
     {
         date: "December 12",
         title: "Registrations open",
-        description: "Craft a winning pitch deck for your project.",
+        description: "Craft an innovative idea that brings a change in the world around us and submit it.",
         completed: false,
         color: "var(--google-blue)",
     },
     {
         date: "January 31",
         title: "Registration Deadline",
-        description: "Last day to register, form teams and submit decks.",
+        description: "Last day to register and form teams.",
         completed: false,
         color: "var(--google-red)",
+    },
+    {
+        date: "February 1-6",
+        title: "Shortlisting & Payment",
+        description: "Selected teams get announced and pay.",
+        completed: false,
+        color: "var(--google-yellow)",
     },
     {
         date: "February 6",
@@ -45,17 +52,17 @@ export default function Timeline() {
                     </p>
                 </div>
 
-                <ol className="relative hidden md:grid md:grid-cols-4 gap-4">
-                    {/* Horizontal rail (desktop) */}
-                    <div
-                        className="hidden md:block absolute top-[7px] left-0 right-0 h-px bg-black/15 dark:bg-white/15"
-                        aria-hidden="true"
-                    />
+                <ol className="relative hidden md:grid md:grid-cols-4 gap-x-4 gap-y-8">
 
                     {events.map((event, i) => {
                         const isNext = i === events.findIndex((e) => !e.completed);
                         return (
                             <li key={event.title} className="relative md:pt-6">
+                                {/* Horizontal rail segment per item (works across multiple rows) */}
+                                <span
+                                    className="hidden md:block absolute top-[7px] -left-2 -right-2 h-px bg-black/15 dark:bg-white/15"
+                                    aria-hidden="true"
+                                />
                                 {/* Node (desktop) */}
                                 {isNext && (
                                     <span
