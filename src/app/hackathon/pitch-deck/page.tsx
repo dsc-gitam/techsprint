@@ -100,7 +100,8 @@ export default function PitchDeckSubmission() {
       const formData = new FormData();
       formData.append("file", pitchDeckFile);
       formData.append("key", key);
-      const uploadRes = await fetch("/api/r2", { method: "POST", body: formData });
+      const uploadUrl = process.env.NEXT_PUBLIC_R2_UPLOAD_URL || "/api/r2";
+      const uploadRes = await fetch(uploadUrl, { method: "POST", body: formData });
       if (!uploadRes.ok) throw new Error("R2 upload failed");
       const { url: downloadURL } = await uploadRes.json();
 
