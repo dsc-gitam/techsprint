@@ -1,0 +1,10 @@
+name = "techsprint-r2-upload"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "TECHSPRINT_BUCKET"
+bucket_name = "techsprint"
+
+[vars]
+R2_PUBLIC_URL = "https://pub-43648d99e7f84fa3ac40aed086ce9d23.r2.dev"

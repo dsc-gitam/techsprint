@@ -14,6 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm ci && npm run build
+        env:
+          NEXT_PUBLIC_R2_UPLOAD_URL: https://techsprint-r2-upload.theananta.workers.dev
+          NEXT_PUBLIC_REGISTRATION_DEADLINE: "2026-12-31T23:59:59+05:30"
+          NEXT_PUBLIC_SHORTLIST_DEADLINE: "2027-01-15T23:59:59+05:30"
+          NEXT_PUBLIC_EDIT_DEADLINE: "2027-01-31T23:59:00+05:30"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

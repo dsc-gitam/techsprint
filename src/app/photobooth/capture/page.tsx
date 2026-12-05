@@ -198,7 +198,8 @@ export default function StaffPhotoCapture() {
         const formData = new FormData();
         formData.append("file", blob, `${timestamp}_${index}.jpg`);
         formData.append("key", `photobooth/${participantUid}/${timestamp}_${index}.jpg`);
-        const res = await fetch("/api/r2", { method: "POST", body: formData });
+        const uploadUrl = process.env.NEXT_PUBLIC_R2_UPLOAD_URL || "/api/r2";
+        const res = await fetch(uploadUrl, { method: "POST", body: formData });
         if (!res.ok) throw new Error("R2 upload failed");
         const data = await res.json();
         return data.url;
