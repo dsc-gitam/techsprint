@@ -4,44 +4,44 @@
         "date": "3rd Jan",
         "schedule": [
             {
-                "startTime": "09:00",
-                "endTime": "10:00",
+                "startTime": "10:00",
+                "endTime": "10:15",
                 "session": 201
             },
             {
-                "startTime": "10:00",
+                "startTime": "10:15",
                 "endTime": "13:00",
-                "session": 203
+                "session": 202
             },
             {
                 "startTime": "13:00",
                 "endTime": "14:00",
-                "session": 204
+                "session": 203
             },
             {
                 "startTime": "14:00",
                 "endTime": "20:30",
+                "session": 204
+            },
+            {
+                "startTime": "16:30",
+                "endTime": "17:30",
                 "session": 205
             },
             {
-                "startTime": "15:00",
-                "endTime": "16:30",
-                "session": 206
-            },
-            {
-                "startTime": "19:00",
+                "startTime": "19:30",
                 "endTime": "20:30",
-                "session": 208
+                "session": 206
             },
             {
                 "startTime": "20:30",
                 "endTime": "21:30",
-                "session": 209
+                "session": 207
             },
             {
                 "startTime": "21:30",
-                "endTime": "01:00",
-                "session": 210
+                "endTime": "05:00",
+                "session": 208
             }
         ]
     },
@@ -52,32 +52,27 @@
             {
                 "startTime": "01:00",
                 "endTime": "05:00",
-                "session": 211
-            },
-            {
-                "startTime": "01:00",
-                "endTime": "02:30",
-                "session": 212
+                "session": 209
             },
             {
                 "startTime": "05:00",
-                "endTime": "05:45",
-                "session": 213
+                "endTime": "05:30",
+                "session": 210
+            },
+            {
+                "startTime": "05:30",
+                "endTime": "06:00",
+                "session": 211
             },
             {
                 "startTime": "06:00",
-                "endTime": "09:30",
-                "session": 215
+                "endTime": "07:40",
+                "session": 212
             },
             {
-                "startTime": "09:30",
-                "endTime": "10:00",
-                "session": 216
-            },
-            {
-                "startTime": "10:00",
-                "endTime": "10:30",
-                "session": 217
+                "startTime": "07:40",
+                "endTime": "08:00",
+                "session": 213
             }
         ]
     }

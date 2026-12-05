@@ -1,7 +1,6 @@
 "use client";
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { auth, db } from '@/lib/firebase';
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, User } from 'firebase/auth';
@@ -114,12 +113,12 @@ export default function Navbar() {
                             <Link href="/schedule" className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors">
                                 Schedule
                             </Link>
-                            <Link href="/leaderboard" className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors">
+                            {/* <Link href="/leaderboard" className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors">
                                 Leaderboard
-                            </Link>
-                            <Link href="/resources/pitch-deck" className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors">
+                            </Link> */}
+                            {/* <Link href="/resources/pitch-deck" className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors">
                                 Resources
-                            </Link>
+                            </Link> */}
                             <Link href="/team" className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors">
                                 Team
                             </Link>
@@ -217,12 +216,12 @@ export default function Navbar() {
                                 <Link href="/schedule" onClick={() => setMobileMenuOpen(false)} className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors px-2 py-2">
                                     Schedule
                                 </Link>
-                                <Link href="/leaderboard" onClick={() => setMobileMenuOpen(false)} className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors px-2 py-2">
+                                {/* <Link href="/leaderboard" onClick={() => setMobileMenuOpen(false)} className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors px-2 py-2">
                                     Leaderboard
-                                </Link>
-                                <Link href="/resources/pitch-deck" onClick={() => setMobileMenuOpen(false)} className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors px-2 py-2">
+                                </Link> */}
+                                {/* <Link href="/resources/pitch-deck" onClick={() => setMobileMenuOpen(false)} className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors px-2 py-2">
                                     Resources
-                                </Link>
+                                </Link> */}
                                 <Link href="/team" onClick={() => setMobileMenuOpen(false)} className="text-black/60 dark:text-white/70 hover:text-(--google-blue) font-medium transition-colors px-2 py-2">
                                     Team
                                 </Link>

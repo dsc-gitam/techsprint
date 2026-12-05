@@ -15,19 +15,6 @@
     {
         "id": "202",
         "slide": "",
-        "title": "N/A",
-        "description": "",
-        "track": "",
-        "link": "",
-        "time": "9:30 AM - 10:00 AM",
-        "format": "Day 1",
-        "date": "Jan 3, 2026",
-        "timeDuration": "30",
-        "speakers": []
-    },
-    {
-        "id": "203",
-        "slide": "",
         "title": "Coding Period",
         "description": "Start hacking!",
         "track": "ICT L1 Classrooms",
@@ -39,7 +26,7 @@
         "speakers": []
     },
     {
-        "id": "204",
+        "id": "203",
         "slide": "",
         "title": "Lunch",
         "description": "Refuel and recharge.",
@@ -52,7 +39,7 @@
         "speakers": []
     },
     {
-        "id": "205",
+        "id": "204",
         "slide": "",
         "title": "Coding Period",
         "description": "Continue coding.",
@@ -65,9 +52,22 @@
         "speakers": []
     },
     {
+        "id": "205",
+        "slide": "",
+        "title": "Break",
+        "description": "First checkpoint.",
+        "track": "",
+        "link": "",
+        "time": "3:00 PM - 4:30 PM",
+        "format": "Day 1",
+        "date": "Jan 3, 2026",
+        "timeDuration": "90",
+        "speakers": []
+    },
+    {
         "id": "206",
         "slide": "",
-        "title": "Milestone 1",
+        "title": "Half-Time",
         "description": "First checkpoint.",
         "track": "",
         "link": "",
@@ -80,32 +80,6 @@
     {
         "id": "207",
         "slide": "",
-        "title": "Coding Period",
-        "description": "Keep going!",
-        "track": "ICT L1 Classrooms",
-        "link": "",
-        "time": "4:30 PM - 7:00 PM",
-        "format": "Day 1",
-        "date": "Jan 3, 2026",
-        "timeDuration": "150",
-        "speakers": []
-    },
-    {
-        "id": "208",
-        "slide": "",
-        "title": "Milestone 2",
-        "description": "Second checkpoint.",
-        "track": "",
-        "link": "",
-        "time": "7:00 PM - 8:30 PM",
-        "format": "Day 1",
-        "date": "Jan 3, 2026",
-        "timeDuration": "90",
-        "speakers": []
-    },
-    {
-        "id": "209",
-        "slide": "",
         "title": "Dinner",
         "description": "Dinner break.",
         "track": "Saddarma Sadan",
@@ -117,7 +91,7 @@
         "speakers": []
     },
     {
-        "id": "210",
+        "id": "208",
         "slide": "",
         "title": "Coding Period",
         "description": "Overnight hacking.",
@@ -130,7 +104,7 @@
         "speakers": []
     },
     {
-        "id": "211",
+        "id": "209",
         "slide": "",
         "title": "Coding Period",
         "description": "Final stretch.",
@@ -143,20 +117,7 @@
         "speakers": []
     },
     {
-        "id": "212",
-        "slide": "",
-        "title": "Milestone 3",
-        "description": "Third checkpoint.",
-        "track": "",
-        "link": "",
-        "time": "1:00 AM - 2:30 AM",
-        "format": "Day 2",
-        "date": "Jan 4, 2026",
-        "timeDuration": "90",
-        "speakers": []
-    },
-    {
-        "id": "213",
+        "id": "210",
         "slide": "",
         "title": "Pitch Deck Preparation",
         "description": "Prepare your pitches.",
@@ -169,9 +130,9 @@
         "speakers": []
     },
     {
-        "id": "214",
+        "id": "211",
         "slide": "",
-        "title": "N/A",
+        "title": "Refreshments",
         "description": "",
         "track": "",
         "link": "",
@@ -182,7 +143,7 @@
         "speakers": []
     },
     {
-        "id": "215",
+        "id": "212",
         "slide": "",
         "title": "Pitching",
         "description": "Present your projects.",
@@ -195,26 +156,13 @@
         "speakers": []
     },
     {
-        "id": "216",
+        "id": "213",
         "slide": "",
-        "title": "Evaluation & Closing Remarks",
+        "title": "Results & Thank you note",
         "description": "Judges evaluation and closing.",
         "track": "Shivaji Auditorium",
         "link": "",
         "time": "9:30 AM - 10:00 AM",
-        "format": "Day 2",
-        "date": "Jan 4, 2026",
-        "timeDuration": "30",
-        "speakers": []
-    },
-    {
-        "id": "217",
-        "slide": "",
-        "title": "Photo & Results",
-        "description": "Group photo and results announcement.",
-        "track": "Shivaji Auditorium",
-        "link": "",
-        "time": "10:00 AM - 10:30 AM",
         "format": "Day 2",
         "date": "Jan 4, 2026",
         "timeDuration": "30",
