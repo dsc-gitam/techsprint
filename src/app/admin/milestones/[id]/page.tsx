@@ -28,6 +28,11 @@ export default function Page() {
       ? milestones.filter((m) => m.id == params["id"])[0]
       : undefined;
 
+  const milestoneRubrics =
+    (rubrics as Record<string, { id: string; name: string; description: string; maxScore: number; weight: number }[]>)[
+      data?.id || ""
+    ] || [];
+
   useEffect(() => {
     if (user && data?.id != null) {
       // Fetch user role and assigned teams
@@ -80,7 +85,7 @@ export default function Page() {
     e.preventDefault();
     const fD = new FormData(e.currentTarget as HTMLFormElement);
 
-    const scores = rubrics.map((_, index) => parseInt(fD.get(`score-${index + 1}`) as string) || 0);
+    const scores = milestoneRubrics.map((_, index) => parseInt(fD.get(`score-${index + 1}`) as string) || 0);
 
     // Validate scores
     if (scores.some(score => score > 5 || score < 0)) {
@@ -165,7 +170,7 @@ export default function Page() {
             Judging Rubric (Each criterion: 0-5 points)
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {rubrics.map((rubric, index) => (
+            {milestoneRubrics.map((rubric, index) => (
               <div key={rubric.id} className="bg-white dark:bg-[#1b1b1b] rounded-xl p-4 border border-transparent dark:border-blue-700">
                 <h3 className="font-semibold text-black dark:text-white mb-1">
                   {index + 1}. {rubric.name}
@@ -239,7 +244,7 @@ export default function Page() {
                         </p>
                       </div>
                       <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
-                        {rubrics.map((rubric, index) => (
+                        {milestoneRubrics.map((rubric, index) => (
                           <div key={rubric.id} className="text-center">
                             <p className="text-xs text-black/60 dark:text-white/60 mb-1">
                               {rubric.name.split(" ")[0]}
@@ -267,7 +272,7 @@ export default function Page() {
                   ) : (
                     <form onSubmit={(e) => handleJudge(e, uR)} className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {rubrics.map((rubric, index) => (
+                        {milestoneRubrics.map((rubric, index) => (
                           <div key={rubric.id}>
                             <label className="block text-sm font-medium text-black dark:text-white mb-2">
                               {index + 1}. {rubric.name}

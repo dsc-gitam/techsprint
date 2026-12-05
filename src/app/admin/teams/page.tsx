@@ -30,7 +30,7 @@ export default function AdminTeams() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [allRegistrations, setAllRegistrations] = useState<Participant[]>([]);
-  const [classroomList, setClassroomList] = useState<{ id: string; name: string }[]>(classrooms);
+  const [classroomList, setClassroomList] = useState<{ id: string; name: string; building?: string; capacity?: number }[]>(classrooms);
   const [newClassroomName, setNewClassroomName] = useState("");
   const [editingClassroomId, setEditingClassroomId] = useState<string | null>(null);
   const [editingClassroomName, setEditingClassroomName] = useState("");
@@ -704,7 +704,7 @@ export default function AdminTeams() {
                   <option value="">No classroom assigned</option>
                   {classroomList.map((classroom) => (
                     <option key={classroom.id} value={classroom.name}>
-                      {classroom.name} - {classroom.building} (Capacity: {classroom.capacity})
+                      {classroom.name}{classroom.building ? ` - ${classroom.building}` : ""}{classroom.capacity ? ` (Capacity: ${classroom.capacity})` : ""}
                     </option>
                   ))}
                 </select>
@@ -855,7 +855,7 @@ export default function AdminTeams() {
                               <button
                                 type="button"
                                 onClick={() => {
-                                  setSelectedForPayment(member);
+                                  setSelectedForPayment(member.uid);
                                   setShowQR(true);
                                 }}
                                 className="px-2.5 py-1 rounded-full text-xs font-semibold border border-black/15 dark:border-white/15 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
