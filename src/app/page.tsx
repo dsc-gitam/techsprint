@@ -12,7 +12,7 @@ import { MARQUEE_LOGOS, LOGO_GAP } from '@/utils/marquee_logos';
 import Timeline from '@/components/home/Timeline';
 
 const Countdown = dynamic(
-    () => import("@/components/countdown/Countdown.js").then((mod: any) => mod.default || mod.Countdown),
+    () => import("@/components/Countdown/Countdown.js").then((mod: any) => mod.default || mod.Countdown),
     { ssr: false }
 );
 
