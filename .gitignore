@@ -44,3 +44,4 @@ next-env.d.ts
 /exports/
 
 serviceAccountKey.json
+/data-export-2026/
